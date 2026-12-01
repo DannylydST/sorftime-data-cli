@@ -38,7 +38,7 @@ sorftime api <Endpoint> '<json-params>' --domain <N> --profile <name>
 | Option | Description |
 |------|------|
 | `<Endpoint>` | Endpoint name. Use the documented PascalCase form (e.g. `ProductRequest`, `KeywordBatchSubscription`). Gateway routing is **case-insensitive** (`productrequest` and `ProductRequest` both resolve; the official docs even advertise lowercase URLs), and names containing `_` are rejected with 404 — PascalCase without separators is the documented convention. |
-| `<json-params>` | JSON string wrapped in single quotes. For endpoints with multiple parameters, non-required fields can be omitted; pass them as required per the endpoint document. |
+| `<json-params>` | JSON string wrapped in single quotes (bash/macOS/Linux). **PowerShell 5.1 strips inner double quotes — use the JSON5 / escaped forms in the note below.** For endpoints with multiple parameters, non-required fields can be omitted; pass them as required per the endpoint document. |
 | `--domain` | Site code (see the table below). Amazon 1-14, Shopee 201-208, Walmart 21, Temu 701/705, 1688 601, TikTok 301-312, Social 801(Reddit)/802(Quora). **Omitting or passing an incorrect value directly returns 401/404**. |
 | `--profile` | Profile name, corresponding to the auth config (containing the token and default domain) created by `sorftime add`. Optional; when omitted, uses the profile currently selected by `sorftime use`. |
 
@@ -51,6 +51,15 @@ sorftime use <profile-name>                    # Switch default profile-name
 sorftime whoami                                # View current profile-name
 sorftime rm <profile-name>                     # Delete profile-name
 ```
+
+**Windows PowerShell 5.1 — passing `<json-params>`**: a single-quoted JSON argument loses its inner double quotes before the CLI sees it (`{asin:B0CVM8TXHP}` → `参数格式错误` / Windows-format hint, rc=1). Use one of:
+
+```powershell
+sorftime api ProductRequest "{asin: 'B0CVM8TXHP'}" --domain 1   # recommended: JSON5
+sorftime api ProductRequest '{\"asin\":\"B0CVM8TXHP\"}' --domain 1  # backslash-escaped inner quotes
+```
+
+Both are verified on PowerShell 5.1; the plain `'{"asin":"B0X"}'` form is correct on bash/macOS/Linux and PowerShell 7+. Windows users without Git Bash can self-check with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/doctor.ps1 -Connect`.
 
 > **Gateway**: the CLI posts to `https://cli.sorftime.com/api/<Endpoint>?domain=<N>`; the open-platform docs publish the same surface as `https://standardapi.sorftime.com/api/<endpoint>` (lowercase). Both are live entry points of the same API — scripts may hardcode either; `cli.sorftime.com` is what the official CLI uses. Response bodies of Shopee/Walmart (and some large payloads) arrive gzip-compressed then base64-encoded; the `sorftime` CLI decodes this automatically (plain-text JSON on stdout), raw HTTP clients must decode manually.
 

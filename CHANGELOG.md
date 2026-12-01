@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026-12-01] — v1.8.4（Windows / PowerShell / Antigravity 适配）
+
+- **Windows PowerShell 5.1 传参规范**：单引号 JSON 在传参时丢失内层双引号（CLI 收到 `{asin:B0X}`，rc=1，报参数格式错误或给出 Windows 格式提示）。`SKILL.md` / `README.md` / `resources/_common.md` 统一给出两种实测可用写法：JSON5 `"{asin: 'B0X'}"`（推荐）与转义 `'{\"asin\":\"B0X\"}'`。
+- **新增 `scripts/doctor.ps1`**：PowerShell 5.1 原生体检（UTF-8 输出），检查 node / npm / sorftime CLI 版本 / 活跃 profile（`sorftime list`）；`-Connect` 调 `sorftime api CoinQuery "{}" --domain 1` 校验 `Code=0`。无需 bash / WSL。
+- **Antigravity 终端沙箱提示**：Windows 端 Antigravity 沙箱内运行 `sorftime` 以 `0xC0000142` 无输出退出；文档给出关闭方式（`~/.gemini/config/config.json` 设 `enableTerminalSandbox: false`）。
+- **Windows `.sh` 运行说明**：直接 `bash` 可能命中 WSL 存根（`WindowsApps\bash.exe`，`REGDB_E_CLASSNOTREG`），改用 Git Bash 绝对路径运行。
+
 ## [2026-11-26] — v1.8.3（9 个新增接口 + 统一积分计费收尾）
 
 - **新增接口入档（R-20261125-006，王童）**，全部经官方目录+网关双重核验（2026-11-26）：

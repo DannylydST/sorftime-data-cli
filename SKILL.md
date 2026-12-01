@@ -7,7 +7,7 @@ description: >
 compatibility:
   tools: [Bash, Read]
   dependencies: [node>=16, npm, jq (optional), sorftime-cli@1.0.0]
-version: 1.8.3
+version: 1.8.4
 user-invocable: true
 ---
 
@@ -71,6 +71,41 @@ sorftime whoami      # View current profile
 
 ---
 
+## 🪟 Windows Notes (PowerShell 5.1)
+
+**Passing JSON on PowerShell 5.1.** A single-quoted JSON argument loses its inner double quotes before reaching the CLI, which then exits non-zero (`参数格式错误`, or the built-in hint `Windows用户建议使用格式：sorftime api categoryrequest "{site: 'US'}"`, rc=1):
+
+```powershell
+# ❌ fails on PowerShell 5.1 (quotes stripped -> CLI receives {asin:B0CVM8TXHP})
+sorftime api ProductRequest '{"asin":"B0CVM8TXHP"}' --domain 1
+
+# ✅ recommended: JSON5 (single-quoted keys/values inside a double-quoted string)
+sorftime api ProductRequest "{asin: 'B0CVM8TXHP'}" --domain 1
+
+# ✅ alternative: backslash-escaped inner double quotes
+sorftime api ProductRequest '{\"asin\":\"B0CVM8TXHP\"}' --domain 1
+```
+
+Both workarounds are verified on PowerShell 5.1 and are safe on PowerShell 7+ / macOS / Linux (where the plain `'{"asin":"B0X"}'` form also works).
+
+**Self-check without bash.** Run the native PowerShell script — no bash, no WSL, UTF-8 output:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/doctor.ps1 -Connect
+```
+
+**Bundled `.sh` scripts need Git Bash.** On Windows, plain `bash` may resolve to the WSL stub (`%LOCALAPPDATA%\Microsoft\WindowsApps\bash.exe`) and fail with `Bash/CallMsi/Install/REGDB_E_CLASSNOTREG` (rc=1) when WSL is not installed. Call Git Bash explicitly:
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" scripts/doctor.sh --connect
+# portable / non-default Git install:
+& "C:\Tools\PortableGit\bin\bash.exe" scripts/call.sh ProductRequest "{asin: 'B0CVM8TXHP'}"
+```
+
+**Antigravity terminal sandbox.** Inside Google Antigravity on Windows, running `sorftime` in a sandboxed terminal exits with `-1073741502` (`0xC0000142`, DLL initialization failure) and no output. Turn the terminal sandbox off — `~/.gemini/config/config.json` (`%USERPROFILE%\.gemini\config\config.json`) with `"enableTerminalSandbox": false` — or launch Antigravity without `--sandbox`, then re-run the CLI.
+
+---
+
 ## 🚀 Onboarding Protocol (Mandatory when setup is missing)
 
 **Never leave the user stuck on "it doesn't work".** Any of these triggers the full onboarding flow below:
@@ -81,7 +116,7 @@ sorftime whoami      # View current profile
 - The user says they don't have a Sorftime account or API key yet
 
 ### Step 1 — Detect
-Run `bash scripts/doctor.sh` and identify exactly what's missing (CLI / profile / connectivity).
+Run `bash scripts/doctor.sh` and identify exactly what's missing (CLI / profile / connectivity). On Windows without Git Bash, run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/doctor.ps1` instead.
 
 ### Step 2 — Register (only if the user has no account)
 → **[open-intl.sorftime.com](https://open-intl.sorftime.com)** — sign up with Google; new accounts get a free trial package (**200 credits / 7 days**; **500 credits / 7 days** with a promo code), PayPal for additional credits. Usage is billed in credits across all channels (API / CLI / MCP); former Request-metered endpoints bill at 1 Request = 5 credits.
@@ -105,7 +140,7 @@ sorftime use myprofile
 ```
 
 ### Step 5 — Verify, then return to the original task
-Run `bash scripts/doctor.sh --connect` → all checks pass → **re-run the user's original request immediately**, without making them repeat it.
+Run `bash scripts/doctor.sh --connect` (Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/doctor.ps1 -Connect`) → all checks pass → **re-run the user's original request immediately**, without making them repeat it.
 
 ### Failure handling
 - Registration blocked (region / network / payment)? → state what failed, ask how the user wants to proceed
@@ -265,7 +300,7 @@ Map user intent → command → expected output. If the intent matches, use the 
 
 | User intent | Command | Output |
 |------|------|------|
-| Full environment self-check | `bash scripts/doctor.sh --connect` | ✅/❌ per check: node, npm, CLI version, profile, live API call |
+| Full environment self-check | `bash scripts/doctor.sh --connect`（Windows 无 bash：`powershell -NoProfile -ExecutionPolicy Bypass -File scripts/doctor.ps1 -Connect`） | ✅/❌ per check: node, npm, CLI version, profile, live API call |
 | Preview a request (see raw return) | `sorftime api ProductRequest '{"asin":"B0X"}' --domain 1` | Raw JSON on stdout (progress lines go to stderr) |
 | Check endpoint availability | `sorftime api ProductRequest '{"asin":"B0X"}' --domain 1 \| jq -r '.Code // .code'` | `0` = success; non-zero = error code (see `_common.md` §7) |
 | Environment connectivity test | `sorftime api CategoryTree '{"nodeId":"0"}' --domain 1` | A return value means connected |
@@ -390,7 +425,7 @@ When helping the user solve a problem:
 
 ## Bundled Scripts (`scripts/`)
 
-The skill ships 7 helper scripts (3 wrappers + 3 utilities + 1 shared library) that wrap the raw `sorftime api` command with output cleaning, error handling, retries, and convenience features:
+The skill ships 8 helper scripts (3 wrappers + 3 bash utilities + 1 PowerShell doctor + 1 shared library) that wrap the raw `sorftime api` command with output cleaning, error handling, retries, and convenience features:
 
 | Script | Purpose |
 |------|------|
@@ -399,6 +434,7 @@ The skill ships 7 helper scripts (3 wrappers + 3 utilities + 1 shared library) t
 | [`scripts/decode.sh`](scripts/decode.sh) | Error-code dictionary: `decode 10` → meaning + troubleshooting (no API call needed) |
 | [`scripts/batch.sh`](scripts/batch.sh) | **Generic batch runner**: loop an endpoint over an input file with rate limiting, retries, resume, disk output (`--out`), and dry-run. The automation workhorse — see Shortcut Map → Batch Operations |
 | [`scripts/doctor.sh`](scripts/doctor.sh) | Environment self-check: node/npm/CLI version/profile/live connectivity, with install-and-configure hints on failure. `doctor.sh --connect` for the full check |
+| [`scripts/doctor.ps1`](scripts/doctor.ps1) | Native PowerShell 5.1+ self-check (no bash/WSL needed): node/npm/CLI version/profile, `-Connect` for a live `CoinQuery` call with `Code=0` validation |
 | [`scripts/gen-index.sh`](scripts/gen-index.sh) | Auto-generates `resources/_endpoints-index.md` (endpoint count matrix) from resource headers — run after any resources update so the endpoint counts never go stale |
 | [`scripts/_lib.sh`](scripts/_lib.sh) | Shared library sourced by all scripts — defines `call_api` / `_pyq` / `py_field` / `py_to_csv` helpers |
 

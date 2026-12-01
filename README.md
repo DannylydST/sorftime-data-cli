@@ -4,6 +4,15 @@
 >
 > One npm package. One unified command: `sorftime api <Endpoint> '<json>'`. Works with any AI agent and any automation pipeline. Open source.
 
+## 🆕 What's New (December 1, 2026) — v1.8.4: Windows / PowerShell 5.1 Support
+
+- **🪟 PowerShell 5.1 JSON passing fixed (documented)**: single-quoted JSON loses its inner double quotes on Windows (rc=1). Use the verified JSON5 form `"{asin: 'B0X'}"` or the escaped form `'{\"asin\":\"B0X\"}'` — both work on 5.1 and 7+.
+- **🩺 `scripts/doctor.ps1`** — native PowerShell self-check (node/npm/CLI/profile, `-Connect` validates `Code=0`) with no bash or WSL needed.
+- **🛡️ Antigravity terminal-sandbox note** — `sorftime` inside the sandbox exits with `0xC0000142`; disable `enableTerminalSandbox`.
+- **[Full changelog →](CHANGELOG.md)**
+
+---
+
 ## 🆕 What's New (November 26, 2026) — v1.8.3: 9 New Endpoints + Unified Credit Billing
 
 - **🆕 9 new endpoints documented** (live-verified against the official catalog and the gateway): `CategoryProductsReport` (category market overview snapshot), `CategorySearchFromLowPriceMarket` (Low-Price-Market category search), `KeywordSearchProduct` (15-day search-result products, ABA hot words), `KeywordTrendRequest` (search volume / rank / CPC trend), `ProductSPAdStructure` (competitor SP ad structure by ASIN), `SellerDetail` (single seller profile), `VariationSalesTrendRequest` (variant monthly sales trend), plus account-side `CoinStreamMonth` and `CoinUsage` (credit ledger from 2026-11-23; earlier data via `CoinStream`).
@@ -93,7 +102,7 @@ sorftime add myprofile <your-account-sk>
 sorftime use myprofile
 ```
 
-**Self-check**: `bash scripts/doctor.sh --connect` verifies install, profile, and live connectivity — and tells you exactly what to fix if anything is missing.
+**Self-check**: `bash scripts/doctor.sh --connect` verifies install, profile, and live connectivity — and tells you exactly what to fix if anything is missing. On Windows without Git Bash, run the native PowerShell equivalent: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/doctor.ps1 -Connect`.
 
 ---
 
@@ -119,7 +128,7 @@ For raw CLI output (progress lines on stderr, JSON on stdout), pipe through `scr
 
 ## Bundled Helper Scripts (`scripts/`)
 
-All scripts are POSIX bash 4+ (macOS / Linux / Windows Git Bash / WSL). They wrap the raw `sorftime api` command with output cleaning, error handling, and convenience features.
+All bash scripts are POSIX bash 4+ (macOS / Linux / Windows Git Bash / WSL), and `doctor.ps1` covers Windows PowerShell 5.1+ without bash. They wrap the raw `sorftime api` command with output cleaning, error handling, and convenience features.
 
 | Script | One-liner |
 |---|---|
@@ -127,6 +136,7 @@ All scripts are POSIX bash 4+ (macOS / Linux / Windows Git Bash / WSL). They wra
 | `scripts/one.sh` | One-line status query: `one ProductRequest B0CVM8TXHP` → 11 key fields (title/price/sales/rating/...) for a single ASIN / keyword / category |
 | `scripts/batch.sh` | **Generic batch runner**: `batch.sh ProductRequest asins.txt --param asin --out out.jsonl` — loop any endpoint over a file with rate limiting, retries, resume (`--resume`), dry-run (`--dry-run`) |
 | `scripts/doctor.sh` | **Environment self-check**: `doctor.sh --connect` — node/npm/CLI version/profile/live call, with install hints on failure |
+| `scripts/doctor.ps1` | **Windows-native self-check** (PowerShell 5.1+, no bash/WSL): same checks as `doctor.sh`; `-Connect` runs a live `CoinQuery` call and validates `Code=0` |
 | `scripts/decode.sh` | Error-code dictionary: `decode 10` → meaning + troubleshooting (no API call needed) |
 | `scripts/gen-index.sh` | Auto-generates the endpoint count matrix (`resources/_endpoints-index.md`) — run after any resources update |
 | `scripts/_lib.sh` | Shared library sourced by all scripts — defines `call_api` / `_pyq` / `py_field` / `py_to_csv` helpers |
@@ -275,6 +285,7 @@ sorftime-cli/
     ├── one.sh                               # One-line status query
     ├── batch.sh                             # Generic batch runner (rate limit / retry / resume / dry-run)
     ├── doctor.sh                            # Environment self-check with onboarding hints
+    ├── doctor.ps1                           # Windows PowerShell 5.1+ self-check (no bash needed)
     ├── decode.sh                            # Error-code dictionary
     └── gen-index.sh                         # Endpoint count matrix generator
 ```
