@@ -1,5 +1,10 @@
 # Sorftime Data CLI — Cross-Border E-Commerce Data API for AI Agents & Developers
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/DannylydST/sorftime-data-cli?label=Release&color=blue)](https://github.com/DannylydST/sorftime-data-cli/releases/latest)
+[![Endpoints](https://img.shields.io/badge/API%20Endpoints-148%20unique-orange)]()
+[![npm](https://img.shields.io/badge/npm-sorftime--cli-red)]()
+
 > **Scriptable access to 148 data endpoints across Amazon, Shopee, Walmart, 1688, Temu, TikTok, and social media (Reddit/Quora)** — batch ASIN queries, category Best Sellers, keyword research, realtime SERP collection, patent search, hijacker monitoring, variation sales, creator analytics.
 >
 > One npm package. One unified command: `sorftime api <Endpoint> '<json>'`. Works with any AI agent and any automation pipeline. Open source.
@@ -294,6 +299,10 @@ sorftime-cli/
 
 ## Common Questions
 
+- **Returns `HTTP 401` on all calls** — You likely configured an MCP key instead of an **Account-SK**. Copy the Account-SK from your [open-intl.sorftime.com](https://open-intl.sorftime.com) or [open.sorftime.com](https://open.sorftime.com) dashboard and re-run `sorftime add myprofile <account-sk>`.
+- **PowerShell 5.1 returns `rc=1` parameter error** — Single-quoted JSON strips inner double quotes on PowerShell 5.1. Pass JSON5 syntax instead: `sorftime api ProductRequest "{asin: 'B0X'}" --domain 1`, and run `scripts/doctor.ps1 -Connect`.
+- **Exits silently with `0xC0000142` in Windows Antigravity terminal** — Set `"enableTerminalSandbox": false` in `~/.gemini/config/config.json`.
+
 - **Returns `code=11` "no data available"** — The ASIN / category has no data in the Sorftime library. Try another ASIN that has data.
 - **Returns `code=401` "endpoint not open"** — The endpoint (e.g. `ProductTrend`) is not open on your plan, or the chosen domain does not support it.
 - **Returns `code=10` "parameter error"** — Check the JSON parameter format (single-quoted, PascalCase endpoint name).
@@ -311,4 +320,4 @@ MIT © [DannylydST](https://github.com/DannylydST) · Sorftime Data Technology
 
 ---
 
-*Built for automation. On 6 platforms. Open source.*
+*Built for automation. Across 6+ global marketplaces & social channels. Open source.*
