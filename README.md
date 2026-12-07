@@ -2,8 +2,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/DannylydST/sorftime-data-cli?label=Release&color=blue)](https://github.com/DannylydST/sorftime-data-cli/releases/latest)
-[![Endpoints](https://img.shields.io/badge/API%20Endpoints-148%20unique-orange)]()
-[![npm](https://img.shields.io/badge/npm-sorftime--cli-red)]()
+[![Endpoints](https://img.shields.io/badge/API%20Endpoints-148%20unique-orange)](resources/_endpoints-index.md)
+[![npm](https://img.shields.io/badge/npm-sorftime--cli-red)](https://www.npmjs.com/package/sorftime-cli)
 
 > **Scriptable access to 148 data endpoints across Amazon, Shopee, Walmart, 1688, Temu, TikTok, and social media (Reddit/Quora)** — batch ASIN queries, category Best Sellers, keyword research, realtime SERP collection, patent search, hijacker monitoring, variation sales, creator analytics.
 >
