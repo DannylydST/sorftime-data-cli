@@ -1,6 +1,6 @@
 # Sorftime Data CLI
 
-> Open-source npm CLI skill & automation toolkit (`DannylydST/sorftime-data-cli`) providing deterministic raw JSON access to 148 cross-border e-commerce endpoints via `sorftime api <Endpoint> '<json>'`.
+> Open-source npm CLI skill & automation toolkit (`DannylydST/sorftime-data-cli`) providing deterministic raw JSON access to 148 multi-marketplace e-commerce endpoints via `sorftime api <Endpoint> '<json>'`.
 
 ## Official Links
 
