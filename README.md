@@ -1,4 +1,4 @@
-# Sorftime Data CLI — Cross-Border E-Commerce Data API for AI Agents & Developers
+# Sorftime Data CLI — Multi-Marketplace E-Commerce Data API for AI Agents & Developers
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/DannylydST/sorftime-data-cli?label=Release&color=blue)](https://github.com/DannylydST/sorftime-data-cli/releases/latest)
@@ -70,7 +70,7 @@
 
 [Full changelog →](CHANGELOG.md)
 
-> Based on the npm package `sorftime-cli@1.0.0` (unified entry point `sorftime api <Endpoint> '<json>'`), covering **148 unique** Sorftime cross-border e-commerce data endpoints: Amazon 74 + Shopee 17 + Walmart 19 + 1688 9 + Temu 12 + TikTok 21 + Social 6 (per-platform counts include the 5 shared cross-platform account endpoints CoinQuery/CoinStream/RequestStreamMonth/CoinStreamMonth/CoinUsage, counted once).
+> Based on the npm package `sorftime-cli@1.0.0` (unified entry point `sorftime api <Endpoint> '<json>'`), covering **148 unique** Sorftime multi-marketplace e-commerce data endpoints: Amazon 74 + Shopee 17 + Walmart 19 + 1688 9 + Temu 12 + TikTok 21 + Social 6 (per-platform counts include the 5 shared cross-platform account endpoints CoinQuery/CoinStream/RequestStreamMonth/CoinStreamMonth/CoinUsage, counted once).
 
 For the full index (discovery path, recipes, all endpoint references), see [SKILL.md](SKILL.md).
 
@@ -78,7 +78,7 @@ For the full index (discovery path, recipes, all endpoint references), see [SKIL
 
 ## Why Sorftime Data CLI — the raw data foundation behind Sorftime's AI agents
 
-Sorftime serves cross-border e-commerce data through two access modes. Both draw from the same 9-years-of-seller-data supply chain across 40+ marketplaces — but they serve different jobs:
+Sorftime serves multi-marketplace e-commerce data through two access modes. Both draw from the same 9-years-of-seller-data supply chain across 40+ marketplaces — but they serve different jobs:
 
 | | **Sorftime Seller Agent** (MCP) | **Sorftime Data CLI** (this project) |
 |---|---|---|
