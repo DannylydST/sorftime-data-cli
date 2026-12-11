@@ -11,12 +11,12 @@
 
 ## Domain Routing (`--domain`)
 
-- `1` (Amazon, 74 endpoints): ASIN lookup, Best Sellers, keyword search & realtime SERP collection, SP ad structure, patent search (keyword/image/detail), monitoring
-- `2` (Shopee, 17 endpoints): category, product content, keyword & market overview
-- `3` (1688, 9 endpoints): factory/supplier search, image/similar product matching
+- `1` (`1–14`, Amazon, 74 endpoints): ASIN lookup, Best Sellers, keyword search & realtime SERP collection, SP ad structure, patent search (keyword/image/detail), monitoring (`1` = US, `2` = UK, `3` = DE)
+- `201` (`201–208`, Shopee, 17 endpoints): category, product content, keyword & market overview
+- `601` (1688, 9 endpoints): factory/supplier search, image/similar product matching
 - `21` (Walmart, 19 endpoints): product search, category search, 90-day price/rank history, reviews
-- `301` (TikTok Shop, 21 endpoints): products, authors, brands, videos, category & creator analytics
-- `701` (Temu, 12 endpoints): category, product search, keyword & trend endpoints
+- `301` (`301–312`, TikTok Shop, 21 endpoints): products, authors, brands, videos, category & creator analytics (`AuthorRequest` / `VideoRequest` / `VideoTagSearch` US `301` only)
+- `701` (`701` / `705`, Temu, 12 endpoints): category, product search, keyword & trend endpoints
 - `801` / `802` (Social Listening, 6 endpoints): Reddit (`801`) & Quora (`802`) search, posts/questions, comments/answers
 
 ## Quick Install & Verification
