@@ -1,0 +1,117 @@
+{
+  "query": "led face mask",
+  "snapshot_utc": "2026-12-16T08:20:00Z",
+  "trial_credits_used": 30,
+  "marketplaces": {
+    "amazon_us": {
+      "domain": 1,
+      "credits": 10,
+      "top_results": [
+        {
+          "asin": "B0CMTYVSQL",
+          "brand": "Mr.Pang",
+          "price_usd": 39.99,
+          "fba_fee_usd": 5.96,
+          "monthly_sale_volume": 18895,
+          "review_count": 2126,
+          "star_rating": 4.6
+        },
+        {
+          "asin": "B0FSDMPGCW",
+          "brand": "wavytalk",
+          "price_usd": 99.97,
+          "fba_fee_usd": 7.54,
+          "monthly_sale_volume": 13310,
+          "review_count": 506,
+          "star_rating": 4.0
+        },
+        {
+          "asin": "B0GYCXS7W5",
+          "brand": "XSSNVV",
+          "price_usd": 149.99,
+          "fba_fee_usd": 5.94,
+          "monthly_sale_volume": 7989,
+          "review_count": 177,
+          "star_rating": 4.8
+        },
+        {
+          "asin": "B0H6NJVDQ7",
+          "brand": "Therabody",
+          "price_usd": 519.99,
+          "fba_fee_usd": 8.95,
+          "monthly_sale_volume": 6690,
+          "review_count": 390,
+          "star_rating": 4.3
+        }
+      ]
+    },
+    "tiktok_shop_us": {
+      "domain": 301,
+      "credits": 10,
+      "top_results": [
+        {
+          "product_id": "1731029020925268225",
+          "price_usd": 189.99,
+          "monthly_sale_count": 25,
+          "weekly_sale_count": 0,
+          "author_count": 50,
+          "video_count": 71
+        },
+        {
+          "product_id": "1732173101631312696",
+          "price_usd": 31.2,
+          "monthly_sale_count": 35,
+          "weekly_sale_count": 0,
+          "author_count": 11,
+          "video_count": 21
+        },
+        {
+          "product_id": "1732393901530517730",
+          "price_usd": 24.9,
+          "monthly_sale_count": 88,
+          "weekly_sale_count": 30,
+          "author_count": 1,
+          "video_count": 1
+        },
+        {
+          "product_id": "1729484863716628224",
+          "price_usd": 15.78,
+          "monthly_sale_count": 39,
+          "weekly_sale_count": 0,
+          "author_count": 7,
+          "video_count": 19
+        }
+      ]
+    },
+    "walmart_us": {
+      "domain": 21,
+      "credits": 10,
+      "top_results": [
+        {
+          "product_id": "17408910525",
+          "price": "$84.99",
+          "monthly_sale_volume": 1326,
+          "reviews_count": 137,
+          "rollback": false,
+          "clearance": false
+        },
+        {
+          "product_id": "15772174220",
+          "price": "$519.99",
+          "monthly_sale_volume": 1251,
+          "reviews_count": 283,
+          "rollback": false,
+          "clearance": false
+        },
+        {
+          "product_id": "20088700768",
+          "price": "$63.99",
+          "monthly_sale_volume": 1192,
+          "reviews_count": 71,
+          "rollback": false,
+          "clearance": false
+        }
+      ]
+    }
+  }
+}
