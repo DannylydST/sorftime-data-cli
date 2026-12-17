@@ -1,6 +1,6 @@
 # US Triangulation & 4-Layer Go/No-Go Examples (`sorftime-data-cli`)
 
-Runnable shell workflows and a verified live output snapshot showing how to run multi-marketplace demand checks and a 4-layer pre-deposit product audit inside the `200`-credit / 7-day `$0` trial.
+Runnable shell workflows and a verified live output snapshot showing how to run multi-marketplace demand checks and a 4-layer pre-deposit product audit inside the `500`-credit / 7-day trial via [open-intl.sorftime.com/?tag=REFOTllWSVA~](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) (`2.5×` the `200` default — enough for `16` triangulation runs or `4` full Go/No-Go audits; existing accounts can enter `DANNYVIP` on Purchase Points for `+20%` monthly or `+10%` on 1-year packs `$29.9+`).
 
 ---
 

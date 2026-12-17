@@ -123,7 +123,7 @@ if ($sorftimeCmd) {
     }
 } else {
     Write-Fail "sorftime CLI installed" `
-        "Run: npm install -g sorftime-cli  (then: sorftime add <profile> <Account-SK>) - no account? register at open-intl.sorftime.com or open.sorftime.com"
+        "Run: npm install -g sorftime-cli  (then: sorftime add <profile> <Account-SK>) - no account? 500 credits/7d at https://open-intl.sorftime.com/?tag=REFOTllWSVA~ or open.sorftime.com (existing: DANNYVIP)"
 }
 
 Write-Host ""
