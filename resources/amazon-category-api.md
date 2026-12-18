@@ -1,4 +1,4 @@
-# Amazon Category Endpoints (9)
+# Amazon Category Endpoints (12)
 
 
 ## Table of Contents
@@ -12,6 +12,9 @@
 - [7. Same-category Product Feature Analysis (SimilarProductFeature)](#7-same-category-product-feature-analysis-similarproductfeature)
 - [8. Category Market Overview (CategoryProductsReport)](#8-category-market-overview-categoryproductsreport)
 - [9. Search Low-Price-Market Categories (CategorySearchFromLowPriceMarket)](#9-search-low-price-market-categories-categorysearchfromlowpricemarket)
+- [10. Search Sub-categories under a Top Node (CategorySearchFromTopNode)](#10-search-sub-categories-under-a-top-node-categorysearchfromtopnode)
+- [11. Broad Multi-dimensional Category Search (SearchCategoriesBroadly)](#11-broad-multi-dimensional-category-search-searchcategoriesbroadly)
+- [12. Low-Price-Market Product List (LowPriceProductRequest)](#12-low-price-market-product-list-lowpriceproductrequest)
 - [Notes](#notes)
 - [Best Practices](#best-practices)
 - [1. Complete Category Market Analysis Workflow](#1-complete-category-market-analysis-workflow)
@@ -20,7 +23,7 @@
 
 **Amazon Domains**: 1=US, 2=UK, 3=DE, 4=FR, 5=IN, 6=CA, 7=JP, 8=ES, 9=IT, 10=MX, 11=AE, 12=AU, 13=BR, 14=SA
 
-**Endpoints in this file**: CategoryTree, CategoryRequest, CategoryProducts, CategoryTrend, CategorySearchFromName, CategoryAssistant, SimilarProductFeature, CategoryProductsReport, CategorySearchFromLowPriceMarket
+**Endpoints in this file**: CategoryTree, CategoryRequest, CategoryProducts, CategoryTrend, CategorySearchFromName, CategoryAssistant, SimilarProductFeature, CategoryProductsReport, CategorySearchFromLowPriceMarket, CategorySearchFromTopNode, SearchCategoriesBroadly, LowPriceProductRequest
 
 For common reference, see [`_common.md`](./_common.md): CLI call template, Domain table, error codes, response structure, rate limits & concurrency. This document covers only parameters and fields unique to the Amazon category endpoints.
 Field names in this file are PascalCase (e.g. `NodeId`, `TrendIndex`, `Asin`); other Amazon endpoint fields are described in camelCase in [amazon-data-types.md](./amazon-data-types.md).
@@ -292,6 +295,69 @@ Field names in this file are PascalCase (e.g. `NodeId`, `TrendIndex`, `Asin`); o
   # All filters optional
   sorftime api CategorySearchFromLowPriceMarket '{}' --domain 1
   ```
+
+## 10. Search Sub-categories under a Top Node (CategorySearchFromTopNode)
+
+- **Endpoint description**: Search sub-category markets under a given top-level category (e.g. automotive, home & kitchen); returns satisfying sub-categories with market metrics sorted by sales volume descending.
+- **Credits consumed**: 5
+- **Supported domains**: 14 Amazon sites (tested on domain 1)
+- **Request parameters**:
+  | Parameter | Type | Required | Description |
+  |------|------|------|------|
+  | TopNode | String | Yes | Top-level category name or node id (from `CategoryTree`), e.g. `automotive` (verified live 2026-12-18) |
+  | PageIndex | Integer | No | Page index, default 1 (20 records per page) |
+  | AmzSite | String | No | Amazon site (default US) |
+  > Optional min/max filter pairs exist for monthly sales volume, ratings, ratings count, price, top3 product sales share, amazon-owned sales share, top100/top400 sales share, and new-product sales share, plus `SeasonalPopularProduct` (month enum: `Both` / `January`…`December`). Filter field names are not listed by the gateway — probe before relying on them.
+- **Usage example**:
+  ```bash
+  sorftime api CategorySearchFromTopNode '{"TopNode": "automotive"}' --domain 1
+  ```
+- **Response data**: `Data` is an array of sub-category objects (live: 100 rows):
+  - `NodeId`, `CategoryName`
+  - `Top100MonthlySalesVolume`, `Top100MonthlySalesAmount`
+  - `AverageStarRating`, `AverageReviewCount`, `AveragePrice`, `PeakSeason`
+  - `Top3ProductSalesShare`, `Top3BrandSalesShare`, `Top3SellerSalesShare`
+  - `NewProduct3mSalesShare`, `ChinaSellerShare`, `AmazonOwnedSalesShare`
+
+## 11. Broad Multi-dimensional Category Search (SearchCategoriesBroadly)
+
+- **Endpoint description**: Search sub-category markets that match multi-dimensional constraints without naming a top-level category or product (multi-dimensional market selection); sorted by sales volume descending.
+- **Credits consumed**: 5
+- **Supported domains**: 14 Amazon sites (tested on domain 1)
+- **Request parameters**:
+  | Parameter | Type | Required | Description |
+  |------|------|------|------|
+  | PageIndex | Integer | No | Page index, default 1 (20 records per page; a bare `{}` call also succeeds) |
+  | AmzSite | String | No | Amazon site (default US) |
+  > Optional filter pairs follow the same family as `CategorySearchFromTopNode` (sales / ratings / price / concentration / new-product share); `MonthSalesVolumeMin` was accepted live 2026-12-18 (Code 0) — probe response effects before relying on a filter name.
+- **Usage example**:
+  ```bash
+  sorftime api SearchCategoriesBroadly '{"PageIndex": 1}' --domain 1
+  sorftime api SearchCategoriesBroadly '{"MonthSalesVolumeMin": 100000, "PageIndex": 1}' --domain 1
+  ```
+- **Response data**: Same array-of-sub-category shape as `CategorySearchFromTopNode` (`NodeId`, `CategoryName`, `Top100MonthlySalesVolume`, `Top100MonthlySalesAmount`, `AverageStarRating`, `AverageReviewCount`, `AveragePrice`, `PeakSeason`, `Top3ProductSalesShare`, `Top3BrandSalesShare`, `Top3SellerSalesShare`, `NewProduct3mSalesShare`, `ChinaSellerShare`, `AmazonOwnedSalesShare`).
+
+## 12. Low-Price-Market Product List (LowPriceProductRequest)
+
+- **Endpoint description**: Query Amazon Low-Price Market (Haul) product list under a specified category node.
+- **Credits consumed**: 5
+- **Supported domains**: 1(us) — Low-Price Market supports the US site only
+- **Request parameters**:
+  | Parameter | Type | Required | Description |
+  |------|------|------|------|
+  | NodeId | String | Yes | Category NodeId (from `CategorySearchFromLowPriceMarket` / `CategorySearchFromName`; live example `11058611` = Mascara) |
+  | PageIndex | Integer | No | Page index, default 1 |
+- **Usage example**:
+  ```bash
+  sorftime api LowPriceProductRequest '{"NodeId": "11058611"}' --domain 1
+  ```
+- **Response data**: `Data` = `{Page, PageCount, Products[]}`. Each product:
+  - `Title`, `ASIN`, `MainCategory`
+  - `ListingMonthlySaleCount`, `ListingMonthlySaleAmount`, `Price`, `BuyboxSellerType`, `StoreName`
+  - `OnlineDate`, `OnlineDays`, `PeakSeason`, `SaleStatus`
+  - `Ratings`, `RatingsCount`, `PositiveRatingRate`, `NegativeRatingRate`, `MonthlyRatingRate`, `MonthlyGoodRatingRate`
+  - `AddToCartCount`, `VariationCount`
+  - Badge flags: `IsLowPriceBestSeller`, `IsLowPriceSellingFast`, `IsCrazyLow`, `IsBrandFaves`, `IsBrandScore`, `IsNewReleaseBadge`, `IsNewRelease`, `IsBestSeller`, `IsFullSiteSyncSale`
 
 ## Notes
 

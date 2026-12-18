@@ -1,6 +1,6 @@
-# TikTok API (21 endpoints)
+# TikTok API (22 endpoints)
 
-**Endpoints in this file**: CategoryTree, CategoryRequest, CategorySearchFromName, CategorySearch, CategoryTrend, ProductRequest, ProductSearchFromName, ProductTrendRequest, ProductSearch, ShopSearch, ShopSearchFromName, ShopRequest, AuthorRequest, AuthorSearchFromName, VideoRequest, VideoSearchFromName, VideoTagSearch, BrandSearchFromName, CoinQuery, CoinStream, RequestStreamMonth
+**Endpoints in this file**: CategoryTree, CategoryRequest, CategorySearchFromName, CategorySearch, CategoryTrend, ProductRequest, ProductSearchFromName, ProductTrendRequest, ProductSearch, ShopSearch, ShopSearchFromName, ShopRequest, ShopQuery, AuthorRequest, AuthorSearchFromName, VideoRequest, VideoSearchFromName, VideoTagSearch, BrandSearchFromName, CoinQuery, CoinStream, RequestStreamMonth
 
 **Domains**: 301 = US (United States), 304 = PH (Philippines), 305 = VN (Vietnam), 306 = TH (Thailand), 307 = ID (Indonesia), 309 = GB (United Kingdom), 312 = JP (Japan)
 
@@ -8,7 +8,7 @@
 >
 > **Account endpoints are not differentiated by domain**: CoinQuery, CoinStream, RequestStreamMonth can be called on all 7 sites; the result is account-level data.
 
-**Endpoints in this file (21)**: CategoryTree, CategoryRequest, CategorySearchFromName, CategorySearch, CategoryTrend, ProductRequest, ProductSearchFromName, ProductTrendRequest, ProductSearch, ShopSearch, ShopSearchFromName, ShopRequest, AuthorRequest, AuthorSearchFromName, VideoRequest, VideoSearchFromName, VideoTagSearch, BrandSearchFromName, CoinQuery, CoinStream, RequestStreamMonth
+**Endpoints in this file (22)**: CategoryTree, CategoryRequest, CategorySearchFromName, CategorySearch, CategoryTrend, ProductRequest, ProductSearchFromName, ProductTrendRequest, ProductSearch, ShopSearch, ShopSearchFromName, ShopRequest, ShopQuery, AuthorRequest, AuthorSearchFromName, VideoRequest, VideoSearchFromName, VideoTagSearch, BrandSearchFromName, CoinQuery, CoinStream, RequestStreamMonth
 
 For common reference, see [`_common.md`](./_common.md): CLI call template, Domain table, error codes, response structure, rate limits & concurrency.
 For data type definitions, see [`tiktok-data-types.md`](./tiktok-data-types.md). This document covers only parameters and fields unique to TikTok endpoints.
@@ -32,6 +32,7 @@ For data type definitions, see [`tiktok-data-types.md`](./tiktok-data-types.md).
   - [3.1 Seller Search (ShopSearch)](#31-seller-search-shopsearch)
   - [3.2 Search Seller by Name (ShopSearchFromName)](#32-search-seller-by-name-shopsearchfromname)
   - [3.3 Seller Query (ShopRequest)](#33-seller-query-shoprequest)
+  - [3.4 Seller Query by Name (ShopQuery)](#34-seller-query-by-name-shopquery)
 - [4. Creator (US site only)](#4-creator-us-site-only)
   - [4.1 Creator Query (AuthorRequest)](#41-creator-query-authorrequest)
   - [4.2 Search Creator by Name (AuthorSearchFromName)](#42-search-creator-by-name-authorsearchfromname)
@@ -615,6 +616,30 @@ For data type definitions, see [`tiktok-data-types.md`](./tiktok-data-types.md).
 
 ---
 
+### 3.4 Seller Query by Name (ShopQuery)
+
+- **Endpoint description**: Search TikTok sellers by store name or product ID; returns seller basic info, sales data and top 3 categories.
+- **Credits consumed**: 5
+- **Supported domains**: 301(us) … 312(jp) — same 8 TikTok sites as the other seller endpoints (verified on domain 301)
+- **Request parameters**:
+  | Parameter | Type | Required | Description |
+  |------|------|------|------|
+  | Name | String | Yes | Search keyword; meaning depends on `QueryType` (store name / product ID). Verified live 2026-12-18 with `{"Name": "Anker", "QueryType": 1}` |
+  | QueryType | Integer | No | 1 = by store name (default, fuzzy match), 2 = by product ID |
+  | PageIndex | Integer | No | Page number, default 1, max 20 sellers per page |
+- **Usage example**:
+  ```bash
+  sorftime api ShopQuery '{"Name": "Anker", "QueryType": 1}' --domain 301
+  ```
+- **Response data**: `Data` is directly an array of seller objects (live: 2 rows):
+  - `SellerId`, `StoreName`, `Photo`, `ShopType`, `FansCount`
+  - `SellerProductCount`, `SellerCumulativeSaleCount`, `SellerReviewCount`, `SellerStar`
+  - `ProductCount`, `NewProductCount`, `MonthlySaleCount`, `MonthlySaleAmount`, `WeeklySaleCount`, `WeeklySaleAmount`
+  - `MaxCategory`, `SecondCategory`, `ThirdCategory` — `{Name, NodeId}` objects
+- **Notes**: Verified live 2026-12-18 (`Code=0`, real data returned, 5 credits). MCP-side name: `tiktok_shop_query`. Distinct from `ShopSearch` (multi-dimensional filter) and `ShopSearchFromName` (older name-search endpoint).
+
+---
+
 ## 4. Creator (US site only)
 
 ### 4.1 Creator Query (AuthorRequest)
@@ -862,7 +887,7 @@ For data type definitions, see [`tiktok-data-types.md`](./tiktok-data-types.md).
 
 ## Notes
 
-1. **Domain support**: The available domains for the 21 endpoints in this file come from the `SiteStr` field of the JSON, which has been converted to `301: us | 304: ph | 305: vn | 306: th | 307: id | 309: uk | 312: jp`. The `303=MY` listed in `_common.md` has no mapping in the JSON and has been omitted.
+1. **Domain support**: The available domains for the 22 endpoints in this file come from the `SiteStr` field of the JSON, which has been converted to `301: us | 304: ph | 305: vn | 306: th | 307: id | 309: uk | 312: jp`. The `303=MY` listed in `_common.md` has no mapping in the JSON and has been omitted.
 2. **US-only endpoints**: The `SiteStr` of `AuthorRequest`, `VideoRequest`, `VideoTagSearch` only has `301: us`; passing other domains usually returns 401/404.
 3. **Account endpoints are not differentiated by domain**: The data of `CoinQuery`, `CoinStream`, `RequestStreamMonth` is account-level (total credits / total credit balance); the 7 domains listed in the `SiteStr` field can all be called, and the result is the same.
 4. **Endpoints that consume 0 requests**: The `RequestNum` of `CoinQuery`, `CoinStream`, `RequestStreamMonth` is `0`, and the call does not consume credits. The remaining 14 endpoints all deduct from the account's credit balance (1 request = 5 credits, i.e. `RequestNum` x 5 credits).

@@ -1,22 +1,22 @@
 # Sorftime Data CLI
 
-> Open-source npm CLI skill & automation toolkit (`DannylydST/sorftime-data-cli`) providing deterministic raw JSON access to 148 multi-marketplace e-commerce endpoints via `sorftime api <Endpoint> '<json>'`.
+> Open-source npm CLI skill & automation toolkit (`DannylydST/sorftime-data-cli`) providing deterministic raw JSON access to 167 multi-marketplace e-commerce endpoints via `sorftime api <Endpoint> '<json>'`.
 
 ## Official Links
 
 - International Portal & Account-SK: https://open-intl.sorftime.com
 - Mainland China Portal: https://open.sorftime.com
 - GitHub Repository: https://github.com/DannylydST/sorftime-data-cli
-- Companion MCP Agent Toolkit (132 curated tools): https://github.com/DannylydST/sorftime-seller-agent
+- Companion MCP Agent Toolkit (147 curated tools): https://github.com/DannylydST/sorftime-seller-agent
 
 ## Domain Routing (`--domain`)
 
-- `1` (Amazon, 74 endpoints): ASIN lookup, Best Sellers, keyword search & realtime SERP collection, SP ad structure, patent search (keyword/image/detail), monitoring
-- `2` (Shopee, 17 endpoints): category, product content, keyword & market overview
+- `1` (Amazon, 89 endpoints): ASIN lookup, Best Sellers, keyword search & realtime SERP collection, SP ad structure, patent search (keyword/image/detail), consumer & unmet demand, monitoring
+- `2` (Shopee, 18 endpoints): category, product content, keyword & market overview
 - `3` (1688, 9 endpoints): factory/supplier search, image/similar product matching
-- `21` (Walmart, 19 endpoints): product search, category search, 90-day price/rank history, reviews
-- `301` (TikTok Shop, 21 endpoints): products, authors, brands, videos, category & creator analytics
-- `701` (Temu, 12 endpoints): category, product search, keyword & trend endpoints
+- `21` (Walmart, 20 endpoints): product search, category search, 90-day price/rank history, reviews
+- `301` (TikTok Shop, 22 endpoints): products, authors, brands, videos, category & creator analytics
+- `701` (Temu, 13 endpoints): category, product search, keyword & trend endpoints
 - `801` / `802` (Social Listening, 6 endpoints): Reddit (`801`) & Quora (`802`) search, posts/questions, comments/answers
 
 ## Quick Install & Verification

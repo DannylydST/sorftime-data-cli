@@ -1,19 +1,16 @@
 ---
 name: sorftime-data-cli
-description: >
-  Activate for tasks involving the actual Sorftime product-data platform or CLI: installing/configuring `sorftime-cli` and the API token/profile, calling `sorftime api` endpoints, writing bash/PowerShell loops over ASINs, keywords, or nodeIds, pulling Best Seller lists / monthly sales, comparing prices across Amazon, Shopee, Walmart, 1688, Temu, or TikTok, and setting up hijacker/keyword monitoring, realtime keyword search-result collection (live SERP snapshots for any keyword), patent search (image/keyword/detail) for infringement triage, or scheduled recurring pulls, Reddit/Quora social listening (posts, comments, Q&A mining). Also activate for Sorftime API support: choosing the right endpoint/parameter/field/type, and debugging invalid-parameter errors, non-zero error codes, or response issues.
-
-  Trigger even when "Sorftime" isn't named if the user wants to look up, compare, monitor, or batch-query marketplace product data by ASIN/nodeId/keyword, or asks in Chinese (查 Best Seller 榜单, 批量查 ASIN, 查月销, 跨平台对比价格, 每天拉监控数据, 部署定时任务). Don't use for general e-commerce strategy, translation, or analytics unrelated to Sorftime.
+description: "Use for Sorftime product-data CLI (`sorftime api`), token/profile setup, ASIN/keyword/nodeId batch queries, Best Seller/monthly sales, cross-platform price comparisons (Amazon/Walmart/Shopee/1688/Temu/TikTok), hijacker/SERP/patent checks, and Reddit/Quora social listening. Trigger for 查榜单/批量查ASIN/查月销/跨平台比价/定时拉数."
 compatibility:
   tools: [Bash, Read]
   dependencies: [node>=16, npm, jq (optional), sorftime-cli@1.0.0]
-version: 1.8.4
+version: 1.8.5
 user-invocable: true
 ---
 
 # Sorftime Data CLI Skill
 
-> Based on the npm package `sorftime-cli@1.0.0` (unified entry point `sorftime api <Endpoint> '<json>'`), covering 148 unique Sorftime data endpoints (Amazon 74 + Shopee 17 + Walmart 19 + 1688 9 + Temu 12 + TikTok 21 + Social 6; CoinQuery/CoinStream/RequestStreamMonth/CoinStreamMonth/CoinUsage are shared across platforms and counted once; live-synced 2026-11-26).
+> Based on the npm package `sorftime-cli@1.0.0` (unified entry point `sorftime api <Endpoint> '<json>'`), covering 167 unique Sorftime data endpoints (Amazon 89 + Shopee 18 + Walmart 20 + 1688 9 + Temu 13 + TikTok 22 + Social 6; CoinQuery/CoinStream/RequestStreamMonth/CoinStreamMonth/CoinUsage are shared across platforms and counted once; live-synced 2026-12-18).
 
 ---
 
@@ -213,36 +210,37 @@ jq --version || echo "⚠️ jq not installed; pure-CLI JSON processing is limit
 |------|------|
 | [`_common.md`](resources/_common.md) | Amazon/Shopee/Walmart/Temu/TikTok/1688 Domain table, complete error codes (per platform), common response structure, CLI call template, rate limit and concurrency constraints |
 | [`_field_aliases.md`](resources/_field_aliases.md) | Field alias mapping table |
-| [`account.md`](resources/account.md) | Cross-platform account management (3 endpoints): CoinQuery, CoinStream, RequestStreamMonth |
+| [`account.md`](resources/account.md) | Cross-platform account management (5 endpoints): CoinQuery, CoinStream, RequestStreamMonth, CoinStreamMonth, CoinUsage |
 | [`social-api.md`](resources/social-api.md) | Social media sentiment (6 endpoints): RedditPostSearch, RedditPostRequest, RedditCommentRequest (domain=801); QuoraQuestionSearch, QuoraQuestionRequest, QuoraAnswerRequest (domain=802) |
 | [`use-cases.md`](resources/use-cases.md) | Sorftime Data CLI recipes / use cases |
 
-### Amazon (67 endpoints: 53 base + 14 monitoring)
+### Amazon (89 endpoints: 75 base + 14 monitoring)
 
 | File | Count | Endpoints |
 |------|--------|---------|
-| [`amazon-category-api.md`](resources/amazon-category-api.md) | 7 | CategoryTree, CategoryRequest, CategoryProducts, CategoryTrend, CategorySearchFromName, CategoryAssistant, SimilarProductFeature |
-| [`amazon-product-api.md`](resources/amazon-product-api.md) | 22 | All 22 endpoints: ProductRequest, ProductSearch, AsinSalesVolume, ProductVariations, ProductReviewsCollection, ProductReviewsCollectionStatusQuery, ProductReviewsQuery, ProductSearchFromName, ProductCustomersSay, ASINSubscription, ASINSubscriptionQuery, ASINSubscriptionCollection, ProductAssistant, ProductRealtimeRequest, ProductRealtimeRequestStatusQuery, SimilarProductRealtimeRequest, SimilarProductRealtimeRequestStatusQuery, SimilarProductRealtimeRequestCollection, SellerSearch, SellerSearchFromName, SellerRequest, BrandRequest |
+| [`amazon-category-api.md`](resources/amazon-category-api.md) | 12 | CategoryTree, CategoryRequest, CategoryProducts, CategoryTrend, CategorySearchFromName, CategoryAssistant, SimilarProductFeature, CategoryProductsReport, CategorySearchFromLowPriceMarket, CategorySearchFromTopNode, SearchCategoriesBroadly, LowPriceProductRequest |
+| [`amazon-consumer-demand-api.md`](resources/amazon-consumer-demand-api.md) | 10 | ConsumerDemandMarketSearch, ConsumerDemandSearch, ConsumerDemandProductRequest, UnmetDemandRequest, UnmetDemandSearchFromName, UnmetDemandTrend, UnmetDemandKeywords, UnmetDemandReviewInsights, UnmetDemandReturnReasons, UnmetDemandTopProducts |
+| [`amazon-product-api.md`](resources/amazon-product-api.md) | 26 | All 26 endpoints: ProductRequest, ProductSearch, AsinSalesVolume, ProductVariations, ProductReviewsCollection, ProductReviewsCollectionStatusQuery, ProductReviewsQuery, ProductSearchFromName, ProductCustomersSay, ASINSubscription, ASINSubscriptionQuery, ASINSubscriptionCollection, ProductAssistant, ProductRealtimeRequest, ProductRealtimeRequestStatusQuery, SimilarProductRealtimeRequest, SimilarProductRealtimeRequestStatusQuery, SimilarProductRealtimeRequestCollection, SellerSearch, SellerSearchFromName, SellerRequest, BrandRequest, ProductSPAdStructure, SellerDetail, VariationSalesTrendRequest, ASINRelatedExposure |
 | [`amazon-patent-api.md`](resources/amazon-patent-api.md) | 3 | PatentSearchFromKeyword, PatentSearchFromImage, PatentRequest (patent infringement triage) |
-| [`amazon-keyword-api.md`](resources/amazon-keyword-api.md) | 15 | KeywordQuery, KeywordSearchResults, KeywordRequest, KeywordSearchResultTrend, KeywordExtends, CategoryRequestKeyword, ASINRequestKeyword, KeywordProductRanking, ASINKeywordRanking, FavoriteKeyword, ChangeFavoriteKeyword, GetFavoriteKeyword, KeywordSearchRealtimeRequest, KeywordSearchRealtimeRequestStatusQuery, KeywordSearchRealtimeRequestCollection |
+| [`amazon-keyword-api.md`](resources/amazon-keyword-api.md) | 18 | KeywordQuery, KeywordSearchResults, KeywordRequest, KeywordSearchResultTrend, KeywordExtends, CategoryRequestKeyword, ASINRequestKeyword, KeywordProductRanking, ASINKeywordRanking, FavoriteKeyword, ChangeFavoriteKeyword, GetFavoriteKeyword, KeywordSearchRealtimeRequest, KeywordSearchRealtimeRequestStatusQuery, KeywordSearchRealtimeRequestCollection, KeywordSearchProduct, KeywordTrendRequest, KeywordSearchFromName |
 | [`amazon-alexa-api.md`](resources/amazon-alexa-api.md) | 4 | AlexaQuestionsCollection, AlexaQuestionsCollectionStatusQuery, AlexaQuestionsCollectionResultQuery, AlexaQuestionsQuery |
 | [`amazon-ai-api.md`](resources/amazon-ai-api.md) | 2 | AIResultQuery, AIResult |
 | [`amazon-monitoring-api.md`](resources/amazon-monitoring-api.md) | 14 | Common rules + all 14 endpoints: KeywordBatchSubscription, KeywordTasks, KeywordBatchTaskUpdate, KeywordBatchScheduleList, KeywordBatchScheduleDetail, BestSellerListSubscription, BestSellerListTask, BestSellerListDelete, BestSellerListDataCollect, ProductSellerSubscription, ProductSellerTasks, ProductSellerTaskUpdate, ProductSellerTaskScheduleList, ProductSellerTaskScheduleDetail |
 | [`amazon-recipes.md`](resources/amazon-recipes.md) | — | **Multi-endpoint orchestration recipes**: product selection flow, competitor deep-dive, monitoring setup, trend tracking, cross-platform comparison. Core orchestration scenarios. |
 | [`amazon-data-types.md`](resources/amazon-data-types.md) | — | Amazon data type definitions |
 
-### Shopee (17 endpoints)
+### Shopee (18 endpoints)
 
 | File | Count | Endpoints |
 |------|--------|---------|
-| [`shopee-api.md`](resources/shopee-api.md) | 17 | CategoryTree, CategorySearchFromName, CategoryRequest, CategoryTrend, ProductRequest, ProductSearchFromName, ProductTrend, ProductSearch, ShopRequest, KeywordSearch, KeywordRelationResults, FavoriteKeyword, ChangeFavoriteKeyword, GetFavoriteKeyword, CoinQuery, CoinStream, RequestStreamMonth |
+| [`shopee-api.md`](resources/shopee-api.md) | 18 | CategoryTree, CategorySearchFromName, CategoryRequest, CategoryTrend, ProductRequest, ProductSearchFromName, ProductTrend, ProductSearch, ShopRequest, ShopSearch, KeywordSearch, KeywordRelationResults, FavoriteKeyword, ChangeFavoriteKeyword, GetFavoriteKeyword, CoinQuery, CoinStream, RequestStreamMonth |
 | [`shopee-data-types.md`](resources/shopee-data-types.md) | — | Shopee data type definitions |
 
-### Walmart (19 endpoints)
+### Walmart (20 endpoints)
 
 | File | Count | Endpoints |
 |------|--------|---------|
-| [`walmart-api.md`](resources/walmart-api.md) | 19 | All 19 endpoints: CategoryTree, CategoryRequest, CategorySearchFromName, ProductRequest, ProductTrendRequest, ProductSearchFromName, ProductSalesVolume, CoinQuery, CoinStream, RequestStreamMonth, KeywordQuery, KeywordSearchFromName, KeywordSearchResults, KeywordRequest, ProductRequestKeyword, KeywordExtends, FavoriteKeyword, ChangeFavoriteKeyword, GetFavoriteKeyword |
+| [`walmart-api.md`](resources/walmart-api.md) | 20 | All 20 endpoints: CategoryTree, CategoryRequest, CategorySearchFromName, CategoryReportDetail, ProductRequest, ProductTrendRequest, ProductSearchFromName, ProductSalesVolume, CoinQuery, CoinStream, RequestStreamMonth, KeywordQuery, KeywordSearchFromName, KeywordSearchResults, KeywordRequest, ProductRequestKeyword, KeywordExtends, FavoriteKeyword, ChangeFavoriteKeyword, GetFavoriteKeyword |
 | [`walmart-data-types.md`](resources/walmart-data-types.md) | — | Walmart data type definitions |
 
 ### 1688 (9 endpoints)
@@ -251,18 +249,18 @@ jq --version || echo "⚠️ jq not installed; pure-CLI JSON processing is limit
 |------|--------|---------|
 | [`1688-api.md`](resources/1688-api.md) | 9 | ProductSearchFromName, CoinQuery, CoinStream, RequestStreamMonth, CategoryTree, ProductSearchFromImage, ProductRequest, ProductVariations, ProductSearch |
 
-### Temu (12 endpoints)
+### Temu (13 endpoints)
 
 | File | Count | Endpoints |
 |------|--------|---------|
-| [`temu-api.md`](resources/temu-api.md) | 12 | CategoryTree, CategoryRequest, CategorySearchFromName, CategorySearch, ProductRequest, ProductSearchFromName, ProductTrendRequest, ProductSearch, ShopRequest, CoinQuery, CoinStream, RequestStreamMonth |
+| [`temu-api.md`](resources/temu-api.md) | 13 | CategoryTree, CategoryRequest, CategorySearchFromName, CategorySearch, ProductRequest, ProductSearchFromName, ProductTrendRequest, ProductSearch, ShopRequest, ShopSearch, CoinQuery, CoinStream, RequestStreamMonth |
 | [`temu-data-types.md`](resources/temu-data-types.md) | — | Temu data type definitions |
 
-### TikTok (21 endpoints)
+### TikTok (22 endpoints)
 
 | File | Count | Endpoints |
 |------|--------|---------|
-| [`tiktok-api.md`](resources/tiktok-api.md) | 21 | CategoryTree, CategoryRequest, CategorySearchFromName, CategorySearch, CategoryTrend, ProductRequest, ProductSearchFromName, ProductTrendRequest, ProductSearch, ShopSearch, ShopRequest, AuthorRequest, VideoRequest, VideoTagSearch, CoinQuery, CoinStream, RequestStreamMonth, ShopSearchFromName, AuthorSearchFromName, VideoSearchFromName, BrandSearchFromName |
+| [`tiktok-api.md`](resources/tiktok-api.md) | 22 | CategoryTree, CategoryRequest, CategorySearchFromName, CategorySearch, CategoryTrend, ProductRequest, ProductSearchFromName, ProductTrendRequest, ProductSearch, ShopSearch, ShopRequest, ShopQuery, AuthorRequest, VideoRequest, VideoTagSearch, CoinQuery, CoinStream, RequestStreamMonth, ShopSearchFromName, AuthorSearchFromName, VideoSearchFromName, BrandSearchFromName |
 | [`tiktok-data-types.md`](resources/tiktok-data-types.md) | — | TikTok data type definitions |
 
 > **US only**: AuthorRequest, VideoRequest, VideoTagSearch are limited to the US site (domain=301).
@@ -343,24 +341,25 @@ Skills/sorftime-cli/
 │   ├── _common.md                        # Common: Domain/error codes/CLI template/rate limits/troubleshooting
 │   ├── _field_aliases.md                 # Field alias mapping
 │   ├── _endpoints-index.md               # Auto-generated endpoint count matrix (run gen-index.sh to refresh)
-│   ├── account.md                        # Cross-platform account management (3 endpoints)
-│   ├── amazon-category-api.md                # Amazon category 7 endpoints
+│   ├── account.md                        # Cross-platform account management (5 endpoints)
+│   ├── amazon-category-api.md                # Amazon category 12 endpoints
+│   ├── amazon-consumer-demand-api.md     # Amazon consumer/unmet demand 10 endpoints (US only)
 │   ├── amazon-data-types.md              # Amazon data type definitions
-│   ├── amazon-product-api.md                 # Amazon product: 22 endpoints (core 13 + real-time 5 + seller/brand 4)
-│   ├── amazon-keyword-api.md                 # Amazon keyword 15 endpoints (incl. realtime SERP collection trio)
+│   ├── amazon-product-api.md                 # Amazon product: 26 endpoints (core + real-time + seller/brand + ad/exposure)
+│   ├── amazon-keyword-api.md                 # Amazon keyword 18 endpoints (incl. realtime SERP collection trio)
 │   ├── amazon-patent-api.md                  # Amazon patent 3 endpoints (keyword/image search + detail)
 │   ├── amazon-alexa-api.md                   # Amazon Alexa question collection/query 4 endpoints
 │   ├── amazon-ai-api.md                      # Amazon AI interpretation 2 endpoints
 │   ├── amazon-monitoring-api.md          # Amazon monitoring: common rules + 14 endpoints (keyword×5, bestseller×4, hijacker×5)
 │   ├── amazon-recipes.md                 # Multi-endpoint orchestration recipes
-│   ├── shopee-api.md                     # Shopee category+product+shop+keyword 17 endpoints
+│   ├── shopee-api.md                     # Shopee category+product+shop+keyword 18 endpoints
 │   ├── shopee-data-types.md              # Shopee data type definitions
-│   ├── walmart-api.md                    # Walmart 19 endpoints (category+product+account 10 + keyword+library 9)
+│   ├── walmart-api.md                    # Walmart 20 endpoints (category+product+account 11 + keyword+library 9)
 │   ├── walmart-data-types.md             # Walmart data type definitions
 │   ├── 1688-api.md                       # 1688 sourcing search+product detail 9 endpoints
-│   ├── temu-api.md                       # Temu category+product+shop 12 endpoints
+│   ├── temu-api.md                       # Temu category+product+shop 13 endpoints
 │   ├── temu-data-types.md                # Temu data type definitions
-│   ├── tiktok-api.md                     # TikTok category+product+seller+creator+video+brand 21 endpoints
+│   ├── tiktok-api.md                     # TikTok category+product+seller+creator+video+brand 22 endpoints
 │   ├── tiktok-data-types.md              # TikTok data type definitions
 │   └── use-cases.md                      # Use case documentation
 └── scripts/                              # 7 helper scripts (see Bundled Scripts)

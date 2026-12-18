@@ -2,12 +2,22 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/DannylydST/sorftime-data-cli?label=Release&color=blue)](https://github.com/DannylydST/sorftime-data-cli/releases/latest)
-[![Endpoints](https://img.shields.io/badge/API%20Endpoints-148%20unique-orange)](resources/_endpoints-index.md)
+[![Endpoints](https://img.shields.io/badge/API%20Endpoints-167%20unique-orange)](resources/_endpoints-index.md)
 [![npm](https://img.shields.io/badge/npm-sorftime--cli-red)](https://www.npmjs.com/package/sorftime-cli)
 
-> **Scriptable access to 148 data endpoints across Amazon, Shopee, Walmart, 1688, Temu, TikTok, and social media (Reddit/Quora)** — batch ASIN queries, category Best Sellers, keyword research, realtime SERP collection, patent search, hijacker monitoring, variation sales, creator analytics.
+> **Scriptable access to 167 data endpoints across Amazon, Shopee, Walmart, 1688, Temu, TikTok, and social media (Reddit/Quora)** — batch ASIN queries, category Best Sellers, keyword research, realtime SERP collection, patent search, hijacker monitoring, variation sales, creator analytics.
 >
 > One npm package. One unified command: `sorftime api <Endpoint> '<json>'`. Works with any AI agent and any automation pipeline. Open source.
+
+## 🆕 What's New (December 18, 2026) — v1.8.5: 19 New Endpoints (Consumer Demand · Unmet Demand · Low-Price Products · By-Name Search)
+
+- **🔎 Amazon consumer & unmet demand family (+10, new doc [`resources/amazon-consumer-demand-api.md`](resources/amazon-consumer-demand-api.md))**: `ConsumerDemandMarketSearch` (demand-market filter, 25 credits), `ConsumerDemandSearch` (by NodeId / ASIN / keyword, 10 credits), `ConsumerDemandProductRequest` (Top products under a demand, 25), `UnmetDemandRequest` (25), `UnmetDemandSearchFromName` (25), `UnmetDemandTrend` (25), `UnmetDemandKeywords` (25), `UnmetDemandReviewInsights` (25), `UnmetDemandReturnReasons` (20), `UnmetDemandTopProducts` (25) — a shared `DemandId` links the family; **US-only** (domain 1 verified; domain 2 returns `401`).
+- **🏷️ Amazon category / product / keyword (+5)**: `CategorySearchFromTopNode` (5 credits), `SearchCategoriesBroadly` (5), `LowPriceProductRequest` (Low-Price Market / Haul product list by node, 5), `ASINRelatedExposure` (detail-page related-position exposure, last 7 days, 5), `KeywordSearchFromName` (natural-language keyword search, 5).
+- **🛍️ Other platforms (+4)**: Shopee `ShopSearch` (50 credits, live data), TikTok `ShopQuery` (5 credits, live data), Walmart `CategoryReportDetail` (5 credits, live data), Temu `ShopSearch` (documented; live 2026-12-18 returns `Code=11 No data available` — data backfilling, not an error).
+- **✅ Endpoint count: 148 → 167** (Amazon 74 → 89; Shopee 17 → 18; Walmart 19 → 20; Temu 12 → 13; TikTok 21 → 22). All 19 new endpoints probed live on 2026-12-18.
+- **[Full changelog →](CHANGELOG.md)**
+
+---
 
 ## 🆕 What's New (December 1, 2026) — v1.8.4: Windows / PowerShell 5.1 Support
 
@@ -70,7 +80,7 @@
 
 [Full changelog →](CHANGELOG.md)
 
-> Based on the npm package `sorftime-cli@1.0.0` (unified entry point `sorftime api <Endpoint> '<json>'`), covering **148 unique** Sorftime multi-marketplace e-commerce data endpoints: Amazon 74 + Shopee 17 + Walmart 19 + 1688 9 + Temu 12 + TikTok 21 + Social 6 (per-platform counts include the 5 shared cross-platform account endpoints CoinQuery/CoinStream/RequestStreamMonth/CoinStreamMonth/CoinUsage, counted once).
+> Based on the npm package `sorftime-cli@1.0.0` (unified entry point `sorftime api <Endpoint> '<json>'`), covering **167 unique** Sorftime multi-marketplace e-commerce data endpoints: Amazon 89 + Shopee 18 + Walmart 20 + 1688 9 + Temu 13 + TikTok 22 + Social 6 (per-platform counts include the 5 shared cross-platform account endpoints CoinQuery/CoinStream/RequestStreamMonth/CoinStreamMonth/CoinUsage, counted once).
 
 For the full index (discovery path, recipes, all endpoint references), see [SKILL.md](SKILL.md).
 
@@ -83,7 +93,7 @@ Sorftime serves multi-marketplace e-commerce data through two access modes. Both
 | | **Sorftime Seller Agent** (MCP) | **Sorftime Data CLI** (this project) |
 |---|---|---|
 | Best for | Sellers & AI agents — out-of-the-box marketplace intelligence | Developers, data teams & enterprises — building on raw data |
-| Data access | Curated tool calls, structured for agents | **All 148 endpoints, every field, raw JSON** |
+| Data access | Curated tool calls, structured for agents | **All 167 endpoints, every field, raw JSON** |
 | Automation | Runs inside an AI agent session | **Any pipeline**: cron, CI, shell, Python/Node, Airflow |
 | Determinism | Agent interprets every call | **Reproducible**: same request → same JSON, always |
 | Volume | Per-interaction | **Thousands of records per run** — `batch.sh` rate-limit-safe, resumable |
@@ -265,23 +275,24 @@ sorftime-cli/
 ├── resources/
 │   ├── _common.md                           # Domain table, error codes, response structure, CLI template
 │   ├── _field_aliases.md                    # Field alias mapping
-│   ├── account.md                           # Cross-platform account management (3 endpoints)
-│   ├── amazon-category-api.md               # Amazon category (7 endpoints)
-│   ├── amazon-product-api.md                # Amazon product (22 endpoints)
-│   ├── amazon-keyword-api.md                # Amazon keyword (15 endpoints, incl. realtime SERP trio)
+│   ├── account.md                           # Cross-platform account management (5 endpoints)
+│   ├── amazon-category-api.md               # Amazon category (12 endpoints)
+│   ├── amazon-consumer-demand-api.md        # Amazon consumer/unmet demand (10 endpoints, US only)
+│   ├── amazon-product-api.md                # Amazon product (26 endpoints)
+│   ├── amazon-keyword-api.md                # Amazon keyword (18 endpoints, incl. realtime SERP trio)
 │   ├── amazon-alexa-api.md                  # Amazon Alexa question (4 endpoints)
 │   ├── amazon-ai-api.md                     # Amazon AI interpretation (2 endpoints)
 │   ├── amazon-monitoring-api.md             # Amazon monitoring (14 endpoints)
 │   ├── amazon-data-types.md                 # Amazon data type definitions
 │   ├── amazon-recipes.md                    # Multi-endpoint orchestration recipes
-│   ├── shopee-api.md                        # Shopee (17 endpoints)
+│   ├── shopee-api.md                        # Shopee (18 endpoints)
 │   ├── shopee-data-types.md                 # Shopee data type definitions
-│   ├── walmart-api.md                       # Walmart (19 endpoints)
+│   ├── walmart-api.md                       # Walmart (20 endpoints)
 │   ├── walmart-data-types.md                # Walmart data type definitions
 │   ├── 1688-api.md                          # 1688 (9 endpoints)
-│   ├── temu-api.md                          # Temu (12 endpoints)
+│   ├── temu-api.md                          # Temu (13 endpoints)
 │   ├── temu-data-types.md                   # Temu data type definitions
-│   ├── tiktok-api.md                        # TikTok (21 endpoints)
+│   ├── tiktok-api.md                        # TikTok (22 endpoints)
 │   ├── tiktok-data-types.md                 # TikTok data type definitions
 │   └── use-cases.md                         # Use case documentation / recipes
 └── scripts/

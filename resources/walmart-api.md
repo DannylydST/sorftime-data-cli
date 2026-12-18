@@ -1,4 +1,4 @@
-# Walmart Endpoints (19)
+# Walmart Endpoints (20)
 
 
 ## Table of Contents
@@ -7,6 +7,7 @@
 - [1. Category Tree (CategoryTree)](#1-category-tree-categorytree)
 - [2. Category Market Report (CategoryRequest)](#2-category-market-report-categoryrequest)
 - [2a. Search Categories by Name (CategorySearchFromName)](#2a-search-categories-by-name-categorysearchfromname)
+- [2b. Category Report Detail (CategoryReportDetail)](#2b-category-report-detail-categoryreportdetail)
 - [3. Product Data Query (ProductRequest)](#3-product-data-query-productrequest)
 - [4. Product Historical Trend Query (ProductTrendRequest)](#4-product-historical-trend-query-producttrendrequest)
 - [4a. Search Products by Name (ProductSearchFromName)](#4a-search-products-by-name-productsearchfromname)
@@ -34,7 +35,7 @@
 - [5. Keyword Filtering](#5-keyword-filtering)
 - [6. Library Management](#6-library-management)
 
-**Endpoints in this file**: CategoryTree, CategoryRequest, CategorySearchFromName, ProductRequest, ProductTrendRequest, ProductSearchFromName, ProductSalesVolume, CoinQuery, CoinStream, RequestStreamMonth, KeywordQuery, KeywordSearchFromName, KeywordSearchResults, KeywordRequest, ProductRequestKeyword, KeywordExtends, FavoriteKeyword, ChangeFavoriteKeyword, GetFavoriteKeyword
+**Endpoints in this file**: CategoryTree, CategoryRequest, CategorySearchFromName, CategoryReportDetail, ProductRequest, ProductTrendRequest, ProductSearchFromName, ProductSalesVolume, CoinQuery, CoinStream, RequestStreamMonth, KeywordQuery, KeywordSearchFromName, KeywordSearchResults, KeywordRequest, ProductRequestKeyword, KeywordExtends, FavoriteKeyword, ChangeFavoriteKeyword, GetFavoriteKeyword
 
 ## Call Conventions
 
@@ -133,6 +134,31 @@ For data type definitions, see [`walmart-data-types.md`](./walmart-data-types.md
 - **Response data**: `Data` is an array of:
   - `NodeId`: Category node path in Walmart's underscore format, e.g. `3734780_9703589_2216795` — feed directly into `CategoryRequest`'s `NodePath` parameter.
   - `CategoryName`: Display name of the category, e.g. `Bluey in Toys by Brand`.
+
+---
+
+## 2b. Category Report Detail (CategoryReportDetail)
+
+- **Endpoint description**: Query the statistical report for a single Walmart category market — sales scale, brand and seller monopoly degree, Walmart-owned share, price range, average variation count, average WFS fee and review distribution of the category's Top100 products (excluding product rankings).
+- **Credits consumed**: 5
+- **Supported domains**: 21(us)
+- **Request parameters**:
+  | Parameter | Type | Required | Description |
+  |------|------|------|------|
+  | NodeId | String | Yes | Category NodeId, e.g. `5438` (verified live 2026-12-18; nodes without a report return `Code=11 No data available`, e.g. `90546` / `90548`) |
+- **Usage example**:
+  ```bash
+  sorftime api CategoryReportDetail '{"NodeId": "5438"}' --domain 21
+  ```
+- **Response data**: `Data` object:
+  - `NodeId`, `CategoryName`, `ProductCount`, `AvailableProductCount`, `AverageVariationCount`, `BrandCount`, `SellerCount`
+  - `MonthlySaleCount`, `MonthlySaleAmount`, `AverageMonthlySaleCount`, `AverageMonthlySaleAmount`
+  - `AveragePrice`, `MinPrice`, `MaxPrice`, `AverageStar`, `AverageRatingsCount`, `AverageWfsFee`
+  - `WalmartOwnedSalesVolumeShare`
+  - `Top3ListingSalesVolumeShare`, `Top5ListingSalesVolumeShare`, `Top10ListingSalesVolumeShare`, `Top20ListingSalesVolumeShare`
+  - `Top3BrandSalesVolumeShare`, `Top5BrandSalesVolumeShare`, `Top10BrandSalesVolumeShare`, `Top20BrandSalesVolumeShare`
+  - `Top3SellerSalesVolumeShare`, `Top5SellerSalesVolumeShare`, `Top10SellerSalesVolumeShare`, `Top20SellerSalesVolumeShare`
+- **Notes**: Verified live 2026-12-18 (`NodeId=5438` → `Code=0`, 5 credits). MCP-side name: `walmart_category_report`.
 
 ---
 

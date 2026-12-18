@@ -1,8 +1,8 @@
-# Amazon Keyword Endpoints (17)
+# Amazon Keyword Endpoints (18)
 
 **Amazon Domains**: 1=US, 2=UK, 3=DE, 4=FR, 6=CA, 7=JP, 8=ES, 9=IT, 10=MX, 11=AE, 12=AU, 13=BR, 14=SA
 
-**Endpoints in this file**: KeywordQuery, KeywordSearchResults, KeywordRequest, KeywordSearchResultTrend, KeywordExtends, CategoryRequestKeyword, ASINRequestKeyword, KeywordProductRanking, ASINKeywordRanking, FavoriteKeyword, ChangeFavoriteKeyword, GetFavoriteKeyword, KeywordSearchRealtimeRequest, KeywordSearchRealtimeRequestStatusQuery, KeywordSearchRealtimeRequestCollection, KeywordSearchProduct, KeywordTrendRequest
+**Endpoints in this file**: KeywordQuery, KeywordSearchResults, KeywordRequest, KeywordSearchResultTrend, KeywordExtends, CategoryRequestKeyword, ASINRequestKeyword, KeywordProductRanking, ASINKeywordRanking, FavoriteKeyword, ChangeFavoriteKeyword, GetFavoriteKeyword, KeywordSearchRealtimeRequest, KeywordSearchRealtimeRequestStatusQuery, KeywordSearchRealtimeRequestCollection, KeywordSearchProduct, KeywordTrendRequest, KeywordSearchFromName
 
 **Site limitations**: domain 5 (in/India) is not in the keyword-endpoint support list.
 
@@ -23,6 +23,7 @@ Field names in this file are PascalCase (e.g. `Asin`, `NodeId`, `PageIndex`); ot
   - [1.4 Keyword search-result product trend (KeywordSearchResultTrend)](#14-keyword-search-result-product-trend-keywordsearchresulttrend)
 - [1.5 Keyword 15-day search-result products (ABA hot words) (KeywordSearchProduct)](#15-keyword-15-day-search-result-products-aba-hot-words-keywordsearchproduct)
 - [1.6 Keyword trend query (search volume / rank / CPC) (KeywordTrendRequest)](#16-keyword-trend-query-search-volume--rank--cpc-keywordtrendrequest)
+- [1.7 Search Keywords by Name (KeywordSearchFromName)](#17-search-keywords-by-name-keywordsearchfromname)
 - [2. Keyword extension and reverse lookup](#2-keyword-extension-and-reverse-lookup)
   - [2.1 Find extended keywords (KeywordExtends)](#21-find-extended-keywords-keywordextends)
   - [2.2 Category reverse-lookup keywords (CategoryRequestKeyword)](#22-category-reverse-lookup-keywords-categoryrequestkeyword)
@@ -262,6 +263,31 @@ Field names in this file are PascalCase (e.g. `Asin`, `NodeId`, `PageIndex`); ot
   sorftime api KeywordTrendRequest '{"Keyword": "yoga mat", "Type": 2}' --domain 1
   ```
 - **Notes**: Verified live 2026-11-26 (monthly call succeeded, 5-credit deduction observed). The official description still says "1/2 request" — read that as 5/10 credits per the unified credit metering.
+
+### 1.7 Search Keywords by Name (KeywordSearchFromName)
+
+- **Endpoint description**: Natural-language keyword search — search Amazon hot keywords by keyword name or category name; returns candidate keywords with search volume, CPC, conversion rate, competition and related metrics.
+- **Credits consumed**: 5
+- **Supported domains**: 1(us), 2(gb), 3(de), 4(fr), 6(ca), 7(jp), 8(es), 9(it), 10(mx), 11(ae), 12(au), 13(br), 14(sa) (per tool schema; verified on domain 1; domain 5 IN not supported)
+- **Request parameters**:
+  | Parameter | Type | Required | Description |
+  |------|------|------|------|
+  | Name | String | Yes | Keyword or category name to search; supports natural language (e.g. `yoga mat`, `Baby Toys`) — verified live 2026-12-18 |
+  | PageIndex | Integer | No | Page index, default 1 (same pagination convention as the other Amazon keyword endpoints) |
+  | KeywordCategory | String/Integer | No | Optional keyword-category filter: 1=Core term, 2=Scene word, 3=Target audience term, 4=Brand term, 5=Attribute word, 6=Pain point word, 7=Comparative term, 8=Evaluation term, 9=Other (comma-separated for multiple) |
+  > The site is selected by `--domain` (see the domain table in [`_common.md`](./_common.md)); domain 5 (IN) is not supported for keyword endpoints.
+- **Usage example**:
+  ```bash
+  sorftime api KeywordSearchFromName '{"Name": "yoga mat"}' --domain 1
+  ```
+- **Response data**: `Data` is an array of keyword objects (live: 100 rows returned):
+  - `Keyword`, `KeywordCNName`, `KeywordCategory`, `Department`, `ItemIndex`, `WordCount`, `Season`
+  - `Rank`, `RankChangeOfWeekly`, `SearchVolume`, `SearchVolumeTrend`, `SearchRankTrend`, `SearchVolumeGrowthRateTrend`
+  - `ClickOf90D`, `SalesVolumeOf90D`, `NinetySearchVolume`, `NinetyBuyVolume`, `NinetyClickTotal`, `NinetyClickShare`
+  - `SearchConversionRate`, `SearchConversionRateD90`, `ClickConversionRateD90`, `ShareClickRate`, `ShareConversionRate`
+  - `Cpc`, `CpcRange`, `CpcStorm`, `AvgPrice`, `ProductCount`, `TheoreticalACOSD90`, `BuyMonopoly`, `ViewMonopoly`
+  - `Top3asin`, `Top3Brand`, `Top3Category`, `Images`, `ImagesFromAsin`, `Update`
+- **Notes**: Verified live 2026-12-18 (real data returned). Distinct from `KeywordSearchResults` (products under a keyword) and `KeywordSearchProduct` (ABA 15-day search-result products). MCP-side name: `keyword_search_from_name`.
 
 ## 2. Keyword extension and reverse lookup
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026-12-18] — v1.8.5（19 个新增接口：消费需求 / 未满足需求 / 低价商城产品列表 / 按名搜索）
+
+- **新增接口入档（R-20261218-001，王童）**：全量经官方接口目录（QueryAllInterface 差集）+ 网关真实调用核验（2026-12-18）；除 `Temu ShopSearch` 实测 `Code=11 No data available`（数据回填中，如实标注）外，其余 18 个均 `Code=0` 有真数据。
+  - Amazon 消费需求 / 未满足需求 10 个（新文件 `resources/amazon-consumer-demand-api.md`）：`ConsumerDemandMarketSearch`（25 积分）、`ConsumerDemandSearch`（10）、`ConsumerDemandProductRequest`（25）、`UnmetDemandRequest`（25）、`UnmetDemandSearchFromName`（25）、`UnmetDemandTrend`（25）、`UnmetDemandKeywords`（25）、`UnmetDemandReviewInsights`（25）、`UnmetDemandReturnReasons`（20）、`UnmetDemandTopProducts`（25）；整族 US-only（domain 1 实测；domain 2 返回 401）。
+  - Amazon 类目 / 产品 / 关键词 5 个：`CategorySearchFromTopNode`（5 积分）、`SearchCategoriesBroadly`（5）、`LowPriceProductRequest`（低价商城产品列表，5）、`ASINRelatedExposure`（ASIN 关联位曝光，5）、`KeywordSearchFromName`（按名称搜关键词，5）。
+  - 其他平台 4 个：Shopee `ShopSearch`（50 积分，实测有数据）、TikTok `ShopQuery`（5 积分，实测有数据）、Walmart `CategoryReportDetail`（5 积分，实测有数据）、Temu `ShopSearch`（Code 11，数据回填中）。
+- **端点计数**：148 → 167（Amazon 74→89、Shopee 17→18、Walmart 19→20、Temu 12→13、TikTok 21→22）；索引已再生（sum=182）。
+- 同步修正 SKILL.md 分文件计数/清单（上版未刷新：amazon-category 7→12、amazon-product 22→26、amazon-keyword 15→18、account 3→5），补入 `KeywordSearchProduct`/`KeywordTrendRequest` 等漏列项。
+
 ## [2026-12-01] — v1.8.4（Windows / PowerShell / Antigravity 适配）
 
 - **Windows PowerShell 5.1 传参规范**：单引号 JSON 在传参时丢失内层双引号（CLI 收到 `{asin:B0X}`，rc=1，报参数格式错误或给出 Windows 格式提示）。`SKILL.md` / `README.md` / `resources/_common.md` 统一给出两种实测可用写法：JSON5 `"{asin: 'B0X'}"`（推荐）与转义 `'{\"asin\":\"B0X\"}'`。

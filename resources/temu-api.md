@@ -1,8 +1,8 @@
-# Temu API (12 endpoints)
+# Temu API (13 endpoints)
 
 **Domains**: 701 = US (United States), 705 = EU (Europe). Temu only supports these two sites.
 
-**Endpoints in this file**: CategoryTree, CategoryRequest, CategorySearchFromName, CategorySearch, ProductRequest, ProductSearchFromName, ProductTrendRequest, ProductSearch, ShopRequest, CoinQuery, CoinStream, RequestStreamMonth
+**Endpoints in this file**: CategoryTree, CategoryRequest, CategorySearchFromName, CategorySearch, ProductRequest, ProductSearchFromName, ProductTrendRequest, ProductSearch, ShopRequest, ShopSearch, CoinQuery, CoinStream, RequestStreamMonth
 
 > **Keyword module not provided** — Temu does not offer any keyword-related endpoints.
 
@@ -25,6 +25,7 @@ For data type definitions, see [`temu-data-types.md`](./temu-data-types.md). Thi
   - [2.4 Product Search (ProductSearch)](#24-product-search-productsearch)
 - [3. Seller](#3-seller)
   - [3.1 Seller Query (ShopRequest)](#31-seller-query-shoprequest)
+  - [3.2 Search Seller by Name (ShopSearch)](#32-search-seller-by-name-shopsearch)
 - [4. Credits and Request](#4-credits-and-request)
   - [4.1 Query This Month's Remaining Credits (CoinQuery)](#41-query-this-months-remaining-credits-coinquery)
   - [4.2 Query Credit Usage Details (CoinStream)](#42-query-credit-usage-details-coinstream)
@@ -390,6 +391,26 @@ For data type definitions, see [`temu-data-types.md`](./temu-data-types.md). Thi
   - `ThirdSaleCategory`: Among all the brand's products that entered the Top 500, shows the sub-category, nodeid, and corresponding monthly sales of the third-highest-selling one. JSON format. E.g. `{"Name":"Camping & Hiking", "NodeId":"1628", "SaleCount":"2000"}`.
   - `ManagedType`: Management type: fully-managed, semi-managed. E.g. fully-managed.
   - `Top500Products`: A JSON array of the product IDs of the shop's products that entered the Top 500 (at most the top 500 by monthly sales). Data format: `["<productid>","<productid>","<productid>",...]`. E.g. `["123456789","987654321","111222333"]`.
+
+---
+
+### 3.2 Search Seller by Name (ShopSearch)
+
+- **Endpoint description**: Search Temu sellers by seller name, product ID or brand name; returns seller basic info, sales data, top sale categories and the Top500 product ID list.
+- **Credits consumed**: not observed on a successful call — live probes on 2026-12-18 (`{"Name": "Anker", "QueryType": 1}` and `{"Name": "phone case", "QueryType": 1}`, domain 701) both returned `Code=11 No data available` (data backfilling; no credit consumed).
+- **Supported domains**: 701(us), 705(eur)
+- **Request parameters**:
+  | Parameter | Type | Required | Description |
+  |------|------|------|------|
+  | Name | String | Yes | Search keyword; meaning depends on `QueryType` |
+  | QueryType | Integer | Yes | 1 = by seller name, 2 = by product ID, 3 = by brand name |
+  | PageIndex | Integer | No | Page number, default 1, max 20 sellers per page |
+- **Usage example**:
+  ```bash
+  sorftime api ShopSearch '{"Name": "Anker", "QueryType": 1}' --domain 701
+  ```
+- **Response data**: same seller/shop object family as `ShopRequest` (shop basic info, `Top500ProductCount` / `Top500SalesCount` / `Top500SalesAmount` / `Top500Products`, top sale categories).
+- **Notes**: 2026-12-18 live: `Code=11 No data available` — data backfilling or package-gated; treat as "no data yet", not an error in your parameters. MCP-side name: `temu_shop_search` (same schema, verified tool exists on the live endpoint).
 
 ---
 

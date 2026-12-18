@@ -1,6 +1,6 @@
-# Shopee Endpoints (17)
+# Shopee Endpoints (18)
 
-**Endpoints in this file**: CategoryTree, CategorySearchFromName, CategoryRequest, CategoryTrend, ProductRequest, ProductSearchFromName, ProductTrend, ProductSearch, ShopRequest, KeywordSearch, KeywordRelationResults, FavoriteKeyword, ChangeFavoriteKeyword, GetFavoriteKeyword, CoinQuery, CoinStream, RequestStreamMonth
+**Endpoints in this file**: CategoryTree, CategorySearchFromName, CategoryRequest, CategoryTrend, ProductRequest, ProductSearchFromName, ProductTrend, ProductSearch, ShopRequest, ShopSearch, KeywordSearch, KeywordRelationResults, FavoriteKeyword, ChangeFavoriteKeyword, GetFavoriteKeyword, CoinQuery, CoinStream, RequestStreamMonth
 
 **Site support (domain)**: Shopee supports 8 sites; domain values are `201` (VN Vietnam) / `202` (ID Indonesia) / `203` (SG Singapore) / `204` (TH Thailand) / `205` (MY Malaysia) / `206` (TW Taiwan, China) / `207` (PH Philippines) / `208` (BR Brazil). All endpoints support these 8 sites.
 
@@ -23,6 +23,7 @@ For data type definitions, see [`shopee-data-types.md`](./shopee-data-types.md).
   - [2.4 Product Search (ProductSearch)](#24-product-search-productsearch)
 - [3. Shop Endpoints](#3-shop-endpoints)
   - [3.1 Shop Query (ShopRequest)](#31-shop-query-shoprequest)
+  - [3.2 Search Shop by Name (ShopSearch)](#32-search-shop-by-name-shopsearch)
 - [4. Keyword Endpoints](#4-keyword-endpoints)
   - [4.1 Keyword Query (KeywordSearch)](#41-keyword-query-keywordsearch)
   - [4.2 Keyword-related Products (KeywordRelationResults)](#42-keyword-related-products-keywordrelationresults)
@@ -411,6 +412,30 @@ For data type definitions, see [`shopee-data-types.md`](./shopee-data-types.md).
   - `Top500SalesCount`: Monthly sales of products in the shop's Top 500.
   - `Top500SalesAmount`: Monthly sales amount of products in the shop's Top 500.
   - `Top500Products`: Product ID list in the shop's Top 500, at most the top 500 by monthly sales. Data format: `["productId", "productId", ...]`.
+
+---
+
+#### 3.2 Search Shop by Name (ShopSearch)
+
+- **Endpoint description**: Search Shopee sellers by seller name, product ID or brand name. Returns shop basic info, Top500 product count, sales volume, sales amount and product ID list.
+- **Credits consumed**: 50
+- **Supported domains**: 201(vn), 202(id), 203(sg), 204(th), 205(my), 206(tw), 207(ph), 208(br)
+- **Request parameters**:
+  | Parameter | Type | Required | Description |
+  |------|------|------|------|
+  | Name | String | Yes | Search keyword; meaning depends on `QueryType` (seller name / product ID / brand name). Verified live 2026-12-18 with `{"Name": "Anker", "QueryType": 1}` |
+  | QueryType | Integer | Yes | 1 = by seller name (default), 2 = by product ID, 3 = by brand name |
+  | PageIndex | Integer | No | Page number, default 1, max 20 sellers per page |
+- **Usage example**:
+  ```bash
+  sorftime api ShopSearch '{"Name": "Anker", "QueryType": 1}' --domain 201
+  ```
+- **Response data**: `Data` is directly an array of shop objects (live: 2 rows on domain 201):
+  - `ShopId`, `ShopName`, `ShopLocation`, `ShopImage`
+  - `ShopType`, `ShopLocType`, `SaleDate`, `ShopStar`, `ShopRating` (array `[positive, neutral, negative]`)
+  - `Top500ProductCount`, `Top500SalesCount`, `Top500SalesAmount`
+  - `Top500Products`: product ID list (at most the top 500 by monthly sales)
+- **Notes**: Verified live 2026-12-18 (`Code=0`, real data returned, 50 credits). MCP-side name: `shopee_shop_search`. Distinct from `ShopRequest` (lookup by exact `ShopId`).
 
 ---
 

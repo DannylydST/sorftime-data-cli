@@ -1,8 +1,8 @@
-# Amazon Product Endpoints (25)
+# Amazon Product Endpoints (26)
 
 **Amazon Domains**: 1=US, 2=UK, 3=DE, 4=FR, 5=IN, 6=CA, 7=JP, 8=ES, 9=IT, 10=MX, 11=AE, 12=AU, 13=BR, 14=SA
 
-**Endpoints in this file**: ProductRequest, ProductSearch, AsinSalesVolume, ProductVariations, ProductReviewsCollection, ProductReviewsCollectionStatusQuery, ProductReviewsQuery, ProductSearchFromName, ProductCustomersSay, ASINSubscription, ASINSubscriptionQuery, ASINSubscriptionCollection, ProductAssistant, ProductRealtimeRequest, ProductRealtimeRequestStatusQuery, SimilarProductRealtimeRequest, SimilarProductRealtimeRequestStatusQuery, SimilarProductRealtimeRequestCollection, SellerSearch, SellerSearchFromName, SellerRequest, BrandRequest, ProductSPAdStructure, SellerDetail, VariationSalesTrendRequest
+**Endpoints in this file**: ProductRequest, ProductSearch, AsinSalesVolume, ProductVariations, ProductReviewsCollection, ProductReviewsCollectionStatusQuery, ProductReviewsQuery, ProductSearchFromName, ProductCustomersSay, ASINSubscription, ASINSubscriptionQuery, ASINSubscriptionCollection, ProductAssistant, ProductRealtimeRequest, ProductRealtimeRequestStatusQuery, SimilarProductRealtimeRequest, SimilarProductRealtimeRequestStatusQuery, SimilarProductRealtimeRequestCollection, SellerSearch, SellerSearchFromName, SellerRequest, BrandRequest, ProductSPAdStructure, SellerDetail, VariationSalesTrendRequest, ASINRelatedExposure
 
 > **Endpoint rename**:
 > - `ProductVariationHistory` has been renamed to `ProductVariations` (the old name still works, but the new name is recommended).
@@ -49,6 +49,7 @@ Field names in this file are PascalCase (e.g. `Asin`, `NodeId`, `PageIndex`); ot
   - [7.5 Seller Detail (SellerDetail)](#75-seller-detail-sellerdetail)
 - [8. Product advertising intelligence (new, 2026-11-26)](#8-product-advertising-intelligence-new-2026-11-26)
   - [8.1 SP Ad Structure (ProductSPAdStructure)](#81-sp-ad-structure-productspadstructure)
+  - [8.2 ASIN Related Exposure (ASINRelatedExposure)](#82-asin-related-exposure-asinrelatedexposure)
 
 ---
 
@@ -691,6 +692,26 @@ Field names in this file are PascalCase (e.g. `Asin`, `NodeId`, `PageIndex`); ot
   ```
 - **Response data** (per row): `Asin` (the variation ASIN that ran the ad), `Keyword`, `AdGroupId`, `CampaignId`, first/last record times of the combination in the data window.
 - **Notes**: Verified live 2026-11-26 (call succeeded with valid params). MCP-side name: `product_sp_ad_structure`.
+
+### 8.2 ASIN Related Exposure (ASINRelatedExposure)
+
+- **Endpoint description**: Query a specific ASIN's (variation family included) exposure in other products' detail-page related positions over the last 7 days — both ad positions and organic positions. Use it to analyse cross-selling opportunities and competitor association strategies.
+- **Credits consumed**: 5
+- **Supported domains**: 1(us), 2(gb), 3(de), 4(fr), 5(in), 6(ca), 7(jp), 8(es), 9(it), 10(mx), 11(ae), 12(au), 13(br), 14(sa) (verified on domain 1)
+- **Request parameters**:
+  | Parameter | Type | Required | Description |
+  |------|------|------|------|
+  | Asin | String | Yes | Product ASIN to query, e.g. `B0CB1FW5FC` |
+  | AmzSite | String | No | Amazon site; default US |
+- **Usage example**:
+  ```bash
+  sorftime api ASINRelatedExposure '{"Asin": "B0CB1FW5FC"}' --domain 1
+  ```
+- **Response data**: `Data` is an array of ASIN objects (variation family rows; live: 5 rows):
+  - `Asin`, `Title`, `Property` (e.g. `Color:Black`)
+  - `Ad`: array of `{HostAsin, PagePosition}` — ad-slot exposure hosts on other product detail pages (`PagePosition` e.g. `Top,Middle` / `Middle`)
+  - `Organic`: array of `{HostAsin, PagePosition}` — organic-position exposure hosts
+- **Notes**: Verified live 2026-12-18 (real data returned). MCP-side name: `related_product_exposure`.
 
 ## Notes
 
