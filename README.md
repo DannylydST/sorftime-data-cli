@@ -12,7 +12,7 @@
 >
 > 🎁 **New accounts**: [Claim 500 free credits / 7 days (2.5× standard, CLI & MCP shared) →](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) (activate via Stripe or PayPal on Quick Start — enough for `16` full US 3-marketplace runs or `4` full Go/No-Go audits). **Existing accounts**: enter code `DANNYVIP` on Purchase Points for **+5,000 credits/mo (+20%)** on the `$29.9/mo` plan or **+10% bonus** on 1-year packs (`$29.9+`; excludes `$9.9` first-order special).
 
-## 🆕 What's New (December 18, 2026) — v1.8.5: 19 New Endpoints (Consumer Demand · Unmet Demand · Low-Price Products · By-Name Search)
+## 🆕 What's New (December 18, 2026) — v1.8.6: 19 New Endpoints (Consumer Demand · Unmet Demand · Low-Price Products · By-Name Search)
 
 - **🔎 Amazon consumer & unmet demand family (+10, new doc [`resources/amazon-consumer-demand-api.md`](resources/amazon-consumer-demand-api.md))**: `ConsumerDemandMarketSearch` (demand-market filter, 25 credits), `ConsumerDemandSearch` (by NodeId / ASIN / keyword, 10 credits), `ConsumerDemandProductRequest` (Top products under a demand, 25), `UnmetDemandRequest` (25), `UnmetDemandSearchFromName` (25), `UnmetDemandTrend` (25), `UnmetDemandKeywords` (25), `UnmetDemandReviewInsights` (25), `UnmetDemandReturnReasons` (20), `UnmetDemandTopProducts` (25) — a shared `DemandId` links the family; **US-only** (domain 1 verified; domain 2 returns `401`).
 - **🏷️ Amazon category / product / keyword (+5)**: `CategorySearchFromTopNode` (5 credits), `SearchCategoriesBroadly` (5), `LowPriceProductRequest` (Low-Price Market / Haul product list by node, 5), `ASINRelatedExposure` (detail-page related-position exposure, last 7 days, 5), `KeywordSearchFromName` (natural-language keyword search, 5).

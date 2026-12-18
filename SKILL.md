@@ -4,7 +4,7 @@ description: "Use for Sorftime product-data CLI (`sorftime api`), token/profile 
 compatibility:
   tools: [Bash, Read]
   dependencies: [node>=16, npm, jq (optional), sorftime-cli@1.0.0]
-version: 1.8.5
+version: 1.8.6
 user-invocable: true
 ---
 

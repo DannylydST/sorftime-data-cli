@@ -1,6 +1,6 @@
 # Changelog
 
-## [2026-12-18] — v1.8.5（19 个新增接口：消费需求 / 未满足需求 / 低价商城产品列表 / 按名搜索）
+## [2026-12-18] — v1.8.6（19 个新增接口：消费需求 / 未满足需求 / 低价商城产品列表 / 按名搜索）
 
 - **新增接口入档（R-20261218-001，王童）**：全量经官方接口目录（QueryAllInterface 差集）+ 网关真实调用核验（2026-12-18）；除 `Temu ShopSearch` 实测 `Code=11 No data available`（数据回填中，如实标注）外，其余 18 个均 `Code=0` 有真数据。
   - Amazon 消费需求 / 未满足需求 10 个（新文件 `resources/amazon-consumer-demand-api.md`）：`ConsumerDemandMarketSearch`（25 积分）、`ConsumerDemandSearch`（10）、`ConsumerDemandProductRequest`（25）、`UnmetDemandRequest`（25）、`UnmetDemandSearchFromName`（25）、`UnmetDemandTrend`（25）、`UnmetDemandKeywords`（25）、`UnmetDemandReviewInsights`（25）、`UnmetDemandReturnReasons`（20）、`UnmetDemandTopProducts`（25）；整族 US-only（domain 1 实测；domain 2 返回 401）。
