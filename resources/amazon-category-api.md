@@ -306,7 +306,6 @@ Field names in this file are PascalCase (e.g. `NodeId`, `TrendIndex`, `Asin`); o
   |------|------|------|------|
   | TopNode | String | Yes | Top-level category name or node id (from `CategoryTree`), e.g. `automotive` (verified live 2026-12-18) |
   | PageIndex | Integer | No | Page index, default 1 (20 records per page) |
-  | AmzSite | String | No | Amazon site (default US) |
   > Optional min/max filter pairs exist for monthly sales volume, ratings, ratings count, price, top3 product sales share, amazon-owned sales share, top100/top400 sales share, and new-product sales share, plus `SeasonalPopularProduct` (month enum: `Both` / `January`…`December`). Filter field names are not listed by the gateway — probe before relying on them.
 - **Usage example**:
   ```bash
@@ -328,7 +327,6 @@ Field names in this file are PascalCase (e.g. `NodeId`, `TrendIndex`, `Asin`); o
   | Parameter | Type | Required | Description |
   |------|------|------|------|
   | PageIndex | Integer | No | Page index, default 1 (20 records per page; a bare `{}` call also succeeds) |
-  | AmzSite | String | No | Amazon site (default US) |
   > Optional filter pairs follow the same family as `CategorySearchFromTopNode` (sales / ratings / price / concentration / new-product share); `MonthSalesVolumeMin` was accepted live 2026-12-18 (Code 0) — probe response effects before relying on a filter name.
 - **Usage example**:
   ```bash

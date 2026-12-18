@@ -46,7 +46,6 @@ Consumer-demand endpoints describe **demand-side markets** (what shoppers are lo
   | Top100AveragePriceMin / Top100AveragePriceMax | Number | No | Average price of Top100 products (USD) |
   | AverageSearchConversionRateMin / AverageSearchConversionRateMax | Number | No | Average search conversion rate (0–100 %) |
   | PageIndex | Integer | No | Page index (starts at 1; live: `PageIndex=2` returned a distinct page from page 1) |
-  | AmzSite | String | No | Amazon site (US only for this family) |
   > Other filter pairs follow the same `<ResponseField>Min/Max` naming: `SearchVolumeGrowthRate90Min/Max`, `Top100ProductCountMin/Max`, `Top5ProductClickShare90Min/Max`, `Top20ProductClickShare90Min/Max`, `Top100BrandCountMin/Max`, `Top5BrandClickShareMin/Max`, `Top20BrandClickShareMin/Max`, `Top100AverageRatingsCountMin/Max`, `Top100AverageStarMin/Max`, `Top3ProductClickShareMin/Max`, `Top3ProductSaleShareMin/Max`, `ThreeMonthNewProductCountMin/Max`, `ThreeMonthNewProductListingMonthlySaleCountMin/Max`, `ThreeMonthNewProductListingMonthlySaleAmountMin/Max`, `ThreeMonthNewProductAveragePriceMin/Max`, `ThreeMonthNewProductAverageRatingsCountMin/Max`, `ThreeMonthNewProductAverageStarMin/Max`, `Top5KeywordSearchConversionRateMin/Max`, `Top10KeywordSearchConversionRateMin/Max`, `Top20KeywordSearchConversionRateMin/Max`, `MonopolyTop3ProductSaleShareMin/Max`, `MonopolyTop3BrandSaleShareMin/Max`, `MonopolyTop3SellerSaleShareMin/Max`.
 - **Usage example**:
   ```bash
@@ -83,7 +82,6 @@ Consumer-demand endpoints describe **demand-side markets** (what shoppers are lo
   | QueryType | Integer | Yes | Query type: 1 = by NodeId, 2 = by ASIN, 3 = by keyword |
   | Name | String | Yes | Query value: for QueryType=1 / 2, a comma-separated list of up to 10 NodeIds / ASINs; for QueryType=3, an English keyword |
   | PageIndex | Integer | No | Page number, default 1 |
-  | AmzSite | String | No | Amazon site (US only for this family) |
 - **Usage example**:
   ```bash
   sorftime api ConsumerDemandSearch '{"QueryType": 3, "Name": "yoga mat"}' --domain 1
@@ -100,7 +98,6 @@ Consumer-demand endpoints describe **demand-side markets** (what shoppers are lo
   |------|------|------|------|
   | DemandId | String | Yes | Consumer demand ID from `ConsumerDemandMarketSearch` or `ConsumerDemandSearch` |
   | PageIndex | Integer | No | Page number, default 1 |
-  | AmzSite | String | No | Amazon site (US only for this family) |
 - **Usage example**:
   ```bash
   sorftime api ConsumerDemandProductRequest '{"DemandId": "dfecfecfa9701de73a08867d7bcd3bc0"}' --domain 1
@@ -138,7 +135,6 @@ Unmet-demand endpoints cover **unmet consumer demand** (needs shoppers express b
   | SessionPurchaseRateMin / SessionPurchaseRateMax | Number | No | Session purchase rate range (%) |
   | SessionSearchConversionRateMin / SessionSearchConversionRateMax | Number | No | Session search conversion rate range (%) |
   | PageIndex | Integer | No | Page index, default 1 (20 items per page) |
-  | AmzSite | String | No | Amazon site (US only for this family) |
   > Filter names follow the response-field names + `Min`/`Max` (PascalCase; `SearchVolumeMin` verified live 2026-12-18: the call succeeded and returned filtered rows). Live 2026-12-18: bare `{}` succeeds (TotalCount ≈ 86,975); `{"SearchVolumeMin": 500000, "PageIndex": 1}` accepted. A probe with `NodeId` 172282 / 3977011 returned `Code=11 No data available` — use a valid leaf NodeId from `CategoryTree` / `CategorySearchFromName`.
 - **Usage example**:
   ```bash
@@ -162,7 +158,6 @@ Unmet-demand endpoints cover **unmet consumer demand** (needs shoppers express b
   |------|------|------|------|
   | DemandName | String | Yes | Demand name for fuzzy matching (e.g. `ps5 controller`) |
   | PageIndex | Integer | No | Page index, default 1 |
-  | AmzSite | String | No | Amazon site (US only for this family) |
 - **Usage example**:
   ```bash
   sorftime api UnmetDemandSearchFromName '{"DemandName": "ps5 controller"}' --domain 1
@@ -179,7 +174,6 @@ Unmet-demand endpoints cover **unmet consumer demand** (needs shoppers express b
   |------|------|------|------|
   | DemandId | String | Yes | `DemandId` from an unmet-demand list |
   | TrendIndex | Integer | Yes | Metric: 0=search volume, 1=search conversion rate, 2=avg sales, 3=avg price, 4=top5 avg price, 5=product count, 6=product count 80% click, 7=new product count, 8=top5 click share, 9=top20 click share, 10=top5 brand share, 11=top20 brand share, 12=seller/vendor count, 13=brand count, 14=avg rating |
-  | AmzSite | String | No | Amazon site (US only for this family) |
 - **Usage example**:
   ```bash
   sorftime api UnmetDemandTrend '{"DemandId": "017ae687f3d0a9b98b1dda7bc5bbec30", "TrendIndex": 0}' --domain 1
@@ -196,7 +190,6 @@ Unmet-demand endpoints cover **unmet consumer demand** (needs shoppers express b
   |------|------|------|------|
   | DemandId | String | Yes | `DemandId` from an unmet-demand list |
   | PageIndex | Integer | No | Page index, default 1 (20 items per page) |
-  | AmzSite | String | No | Amazon site (US only for this family) |
 - **Usage example**:
   ```bash
   sorftime api UnmetDemandKeywords '{"DemandId": "017ae687f3d0a9b98b1dda7bc5bbec30"}' --domain 1
@@ -218,7 +211,6 @@ Unmet-demand endpoints cover **unmet consumer demand** (needs shoppers express b
   |------|------|------|------|
   | DemandId | String | Yes | `DemandId` from an unmet-demand list |
   | Sentiment | Integer | No | 1 = positive, 2 = negative (official description marks it required; live 2026-12-18: omitting it also returned `Code=0` — pass it explicitly to select the side) |
-  | AmzSite | String | No | Amazon site (US only for this family) |
 - **Usage example**:
   ```bash
   sorftime api UnmetDemandReviewInsights '{"DemandId": "017ae687f3d0a9b98b1dda7bc5bbec30", "Sentiment": 2}' --domain 1
@@ -238,7 +230,6 @@ Unmet-demand endpoints cover **unmet consumer demand** (needs shoppers express b
   | Parameter | Type | Required | Description |
   |------|------|------|------|
   | DemandId | String | Yes | `DemandId` from an unmet-demand list |
-  | AmzSite | String | No | Amazon site (US only for this family) |
 - **Usage example**:
   ```bash
   sorftime api UnmetDemandReturnReasons '{"DemandId": "017ae687f3d0a9b98b1dda7bc5bbec30"}' --domain 1
@@ -255,7 +246,6 @@ Unmet-demand endpoints cover **unmet consumer demand** (needs shoppers express b
   |------|------|------|------|
   | DemandId | String | Yes | `DemandId` from an unmet-demand list |
   | PageIndex | Integer | No | Page index, default 1 (20 items per page, max 5 pages) |
-  | AmzSite | String | No | Amazon site (US only for this family) |
 - **Usage example**:
   ```bash
   sorftime api UnmetDemandTopProducts '{"DemandId": "017ae687f3d0a9b98b1dda7bc5bbec30"}' --domain 1

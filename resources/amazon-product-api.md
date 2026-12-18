@@ -702,7 +702,6 @@ Field names in this file are PascalCase (e.g. `Asin`, `NodeId`, `PageIndex`); ot
   | Parameter | Type | Required | Description |
   |------|------|------|------|
   | Asin | String | Yes | Product ASIN to query, e.g. `B0CB1FW5FC` |
-  | AmzSite | String | No | Amazon site; default US |
 - **Usage example**:
   ```bash
   sorftime api ASINRelatedExposure '{"Asin": "B0CB1FW5FC"}' --domain 1
