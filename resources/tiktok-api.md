@@ -620,7 +620,7 @@ For data type definitions, see [`tiktok-data-types.md`](./tiktok-data-types.md).
 
 - **Endpoint description**: Search TikTok sellers by store name or product ID; returns seller basic info, sales data and top 3 categories.
 - **Credits consumed**: 5
-- **Supported domains**: 301(us) … 312(jp) — same 8 TikTok sites as the other seller endpoints (verified on domain 301)
+- **Supported domains**: same TikTok domains as the other seller endpoints (the file header lists 7 mapped domains: 301/304/305/306/307/309/312; verified on domain 301)
 - **Request parameters**:
   | Parameter | Type | Required | Description |
   |------|------|------|------|

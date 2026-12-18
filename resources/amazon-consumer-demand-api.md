@@ -134,7 +134,7 @@ Unmet-demand endpoints cover **unmet consumer demand** (needs shoppers express b
   | SessionPurchaseClickCountMin / SessionPurchaseClickCountMax | Integer | No | Session purchase click count range |
   | SessionPurchaseRateMin / SessionPurchaseRateMax | Number | No | Session purchase rate range (%) |
   | SessionSearchConversionRateMin / SessionSearchConversionRateMax | Number | No | Session search conversion rate range (%) |
-  | PageIndex | Integer | No | Page index, default 1 (20 items per page) |
+  | PageIndex | Integer | No | Page index, default 1 (`TotalPage` 870 for `TotalCount` 86,975 observed live → 100 items per page) |
   > Filter names follow the response-field names + `Min`/`Max` (PascalCase; `SearchVolumeMin` verified live 2026-12-18: the call succeeded and returned filtered rows). Live 2026-12-18: bare `{}` succeeds (TotalCount ≈ 86,975); `{"SearchVolumeMin": 500000, "PageIndex": 1}` accepted. A probe with `NodeId` 172282 / 3977011 returned `Code=11 No data available` — use a valid leaf NodeId from `CategoryTree` / `CategorySearchFromName`.
 - **Usage example**:
   ```bash
@@ -189,7 +189,7 @@ Unmet-demand endpoints cover **unmet consumer demand** (needs shoppers express b
   | Parameter | Type | Required | Description |
   |------|------|------|------|
   | DemandId | String | Yes | `DemandId` from an unmet-demand list |
-  | PageIndex | Integer | No | Page index, default 1 (20 items per page) |
+  | PageIndex | Integer | No | Page index, default 1 |
 - **Usage example**:
   ```bash
   sorftime api UnmetDemandKeywords '{"DemandId": "017ae687f3d0a9b98b1dda7bc5bbec30"}' --domain 1
@@ -245,7 +245,7 @@ Unmet-demand endpoints cover **unmet consumer demand** (needs shoppers express b
   | Parameter | Type | Required | Description |
   |------|------|------|------|
   | DemandId | String | Yes | `DemandId` from an unmet-demand list |
-  | PageIndex | Integer | No | Page index, default 1 (20 items per page, max 5 pages) |
+  | PageIndex | Integer | No | Page index, default 1 (product set is capped at Top 100; live 2026-12-18: 99 rows returned on page 1) |
 - **Usage example**:
   ```bash
   sorftime api UnmetDemandTopProducts '{"DemandId": "017ae687f3d0a9b98b1dda7bc5bbec30"}' --domain 1
