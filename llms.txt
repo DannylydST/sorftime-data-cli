@@ -4,19 +4,19 @@
 
 ## Official Links
 
-- International Portal & Account-SK: https://open-intl.sorftime.com
+- International Portal & Account-SK (500 credits / 7 days referral link; existing users code `DANNYVIP` for `+20%` monthly / `+10%` 1-year packs `$29.9+`): https://open-intl.sorftime.com/?tag=REFOTllWSVA~
 - Mainland China Portal: https://open.sorftime.com
 - GitHub Repository: https://github.com/DannylydST/sorftime-data-cli
 - Companion MCP Agent Toolkit (147 curated tools): https://github.com/DannylydST/sorftime-seller-agent
 
 ## Domain Routing (`--domain`)
 
-- `1` (Amazon, 89 endpoints): ASIN lookup, Best Sellers, keyword search & realtime SERP collection, SP ad structure, patent search (keyword/image/detail), consumer & unmet demand, monitoring
-- `2` (Shopee, 18 endpoints): category, product content, keyword & market overview
-- `3` (1688, 9 endpoints): factory/supplier search, image/similar product matching
+- `1` (`1–14`, Amazon, 89 endpoints): ASIN lookup, Best Sellers, keyword search & realtime SERP collection, SP ad structure, patent search (keyword/image/detail), consumer & unmet demand, monitoring (`1` = US, `2` = UK, `3` = DE)
+- `201` (`201–208`, Shopee, 18 endpoints): category, product content, keyword & market overview
+- `601` (1688, 9 endpoints): factory/supplier search, image/similar product matching
 - `21` (Walmart, 20 endpoints): product search, category search, 90-day price/rank history, reviews
-- `301` (TikTok Shop, 22 endpoints): products, authors, brands, videos, category & creator analytics
-- `701` (Temu, 13 endpoints): category, product search, keyword & trend endpoints
+- `301` (`301–312`, TikTok Shop, 22 endpoints): products, authors, brands, videos, category & creator analytics (`AuthorRequest` / `VideoRequest` / `VideoTagSearch` US `301` only)
+- `701` (`701` / `705`, Temu, 13 endpoints): category, product search, keyword & trend endpoints
 - `801` / `802` (Social Listening, 6 endpoints): Reddit (`801`) & Quora (`802`) search, posts/questions, comments/answers
 
 ## Quick Install & Verification

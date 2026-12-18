@@ -2,7 +2,7 @@
 
 ## Getting Started
 
-- **No account?** Register at [open-intl.sorftime.com](https://open-intl.sorftime.com) — sign up with Google, free trial package included (200 credits / 7 days; 500 with a promo code). Mainland-China users: [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY) is more convenient
+- **No account?** Register via [open-intl.sorftime.com/?tag=REFOTllWSVA~](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) — sign up with Google or email and activate via Stripe or PayPal on Quick Start for **500 credits / 7 days** (`2.5×` default `200`, CLI & MCP shared). Existing international accounts can enter **`DANNYVIP`** on Purchase Points (`+5,000/mo` `+20%` on `$29.9/mo` or `+10%` on 1-year packs `$29.9+`; excludes `$9.9` first-order special). Mainland-China users: [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY) is more convenient
 - **Install**: `npm install -g sorftime-cli`
 - **API key**: Get your Account-SK from the dashboard of the site you registered on (open-intl.sorftime.com or open.sorftime.com) → configure with `sorftime add <profile-name> <api-key>`
 - **Self-check**: `bash scripts/doctor.sh --connect` verifies install, profile, and live connectivity in one command

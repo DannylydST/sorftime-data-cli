@@ -4,10 +4,13 @@
 [![GitHub Release](https://img.shields.io/github/v/release/DannylydST/sorftime-data-cli?label=Release&color=blue)](https://github.com/DannylydST/sorftime-data-cli/releases/latest)
 [![Endpoints](https://img.shields.io/badge/API%20Endpoints-167%20unique-orange)](resources/_endpoints-index.md)
 [![npm](https://img.shields.io/badge/npm-sorftime--cli-red)](https://www.npmjs.com/package/sorftime-cli)
+[![Free Trial](https://img.shields.io/badge/Free%20Trial-500%20Credits%20%287d%29-brightgreen)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~)
 
 > **Scriptable access to 167 data endpoints across Amazon, Shopee, Walmart, 1688, Temu, TikTok, and social media (Reddit/Quora)** — batch ASIN queries, category Best Sellers, keyword research, realtime SERP collection, patent search, hijacker monitoring, variation sales, creator analytics.
 >
 > One npm package. One unified command: `sorftime api <Endpoint> '<json>'`. Works with any AI agent and any automation pipeline. Open source.
+>
+> 🎁 **New accounts**: [Claim 500 free credits / 7 days (2.5× standard, CLI & MCP shared) →](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) (activate via Stripe or PayPal on Quick Start — enough for `16` full US 3-marketplace runs or `4` full Go/No-Go audits). **Existing accounts**: enter code `DANNYVIP` on Purchase Points for **+5,000 credits/mo (+20%)** on the `$29.9/mo` plan or **+10% bonus** on 1-year packs (`$29.9+`; excludes `$9.9` first-order special).
 
 ## 🆕 What's New (December 18, 2026) — v1.8.5: 19 New Endpoints (Consumer Demand · Unmet Demand · Low-Price Products · By-Name Search)
 
@@ -106,7 +109,7 @@ Sorftime serves multi-marketplace e-commerce data through two access modes. Both
 
 ## Installation
 
-**No account yet?** Register at [open-intl.sorftime.com](https://open-intl.sorftime.com) — sign up with Google, free trial package included (200 credits / 7 days; 500 with a promo code). Mainland-China users: [open.sorftime.com](https://open.sorftime.com) is more convenient (phone/WeChat sign-up, CNY payment); both sites issue the Account-SK used by the same CLI gateway.
+**No account yet?** Register via [open-intl.sorftime.com/?tag=REFOTllWSVA~](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) — sign up with Google or email and activate via Stripe or PayPal on Quick Start to claim **500 free credits / 7 days** (`2.5×` default `200`, shared across CLI & MCP). Already have an international account? Enter code **`DANNYVIP`** on Purchase Points for **+5,000 credits/mo (+20%)** on `$29.9/mo` or **+10% bonus** on 1-year packs (`$29.9+`; excludes `$9.9` first-order special). Mainland-China users: [open.sorftime.com](https://open.sorftime.com) (phone/WeChat sign-up, CNY payment); both sites issue the Account-SK used by the same CLI gateway.
 
 ```bash
 npm install -g sorftime-cli

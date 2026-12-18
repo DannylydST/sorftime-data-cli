@@ -116,7 +116,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/doctor.ps1 -Connect
 Run `bash scripts/doctor.sh` and identify exactly what's missing (CLI / profile / connectivity). On Windows without Git Bash, run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/doctor.ps1` instead.
 
 ### Step 2 — Register (only if the user has no account)
-→ **[open-intl.sorftime.com](https://open-intl.sorftime.com)** — sign up with Google; new accounts get a free trial package (**200 credits / 7 days**; **500 credits / 7 days** with a promo code), PayPal for additional credits. Usage is billed in credits across all channels (API / CLI / MCP); former Request-metered endpoints bill at 1 Request = 5 credits.
+→ **[open-intl.sorftime.com (500-credit referral link)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~)** — sign up with Google or email, then activate via **Stripe** or **PayPal** on Quick Start for **500 free credits / 7 days** (`2.5×` default `200`). Existing accounts can apply code **`DANNYVIP`** on Purchase Points for **+5,000 credits/mo (+20%)** on `$29.9/mo` or **+10% bonus** on 1-year packs (`$29.9+`; excludes `$9.9` first-order special). Usage is billed in credits across all channels (API / CLI / MCP); former Request-metered endpoints bill at `1` Request = `5` credits.
 
 **Mainland-China users**: [open.sorftime.com](https://open.sorftime.com) is the more convenient entrance — phone-number (+86) or WeChat sign-up, CNY payment. Both sites are one platform built around the same CLI gateway; the Account-SK from either site's dashboard is what it accepts.
 
