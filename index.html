@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorftime Data CLI — 167 Multi-Marketplace Raw JSON Endpoints</title>
+<meta name="description" content="Open-source MIT-licensed npm CLI providing deterministic raw-JSON access to 167 e-commerce API endpoints across Amazon, TikTok Shop, Walmart, Shopee, Temu, 1688, Reddit, and Quora.">
+<link rel="canonical" href="https://dannylydst.github.io/sorftime-data-cli/">
+<meta property="og:title" content="Sorftime Data CLI — 167 Multi-Marketplace Raw JSON Endpoints">
+<meta property="og:description" content="Scriptable npm CLI (sorftime-cli) for ETL pipelines, batch ASIN research, 1688 carton checks, and patent screening. MIT open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dannylydst.github.io/sorftime-data-cli/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sorftime Data CLI — 167 Raw JSON Endpoints">
+<meta name="twitter:description" content="Deterministic multi-marketplace e-commerce data foundation via npm install -g sorftime-cli.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Sorftime Data CLI",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "1.8.6",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://dannylydst.github.io/sorftime-data-cli/",
+      "codeRepository": "https://github.com/DannylydST/sorftime-data-cli",
+      "description": "Open-source npm CLI exposing 167 deterministic raw-JSON API endpoints across Amazon, TikTok Shop, Walmart, Shopee, Temu, 1688, Reddit, and Quora.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "MIT open-source toolkit; 500 free credits / 7-day trial available at open-intl.sorftime.com."
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "Install and Run sorftime-cli",
+      "step": [
+        { "@type": "HowToStep", "name": "Install npm package", "text": "Run npm install -g sorftime-cli." },
+        { "@type": "HowToStep", "name": "Configure Account-SK", "text": "Claim 500 free credits / 7 days at https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_pages_cli (click Sign up if redirected) and run sorftime add myprofile <ACCOUNT_SK> && sorftime use myprofile." },
+        { "@type": "HowToStep", "name": "Query raw JSON", "text": "Run sorftime api ProductRequest '{\"asin\":\"B0CVM8TXHP\"}' --domain 1 | jq ." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many endpoints does sorftime-data-cli expose?",
+          "acceptedAnswer": { "@type": "Answer", "text": "167 verified raw-JSON API endpoints across Amazon (89), TikTok Shop (22), Walmart (20), Shopee (18), Temu (13), 1688 (9), and Reddit/Quora (6)." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I avoid quoting errors on Windows PowerShell 5.1?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pass JSON5 syntax such as sorftime api ProductRequest \"{asin: 'B0CVM8TXHP'}\" --domain 1 and validate with scripts/doctor.ps1 -Connect." }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I pick CLI over MCP?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use sorftime-data-cli for cron monitoring, CI jobs, batch ASIN loops, and ETL scripts. Use sorftime-seller-agent (147 MCP tools) for conversational research inside AI coding agents." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--bg:#F5F7FA;--card:#FFFFFF;--navy:#2E5A8C;--accent:#3E97D4;--soft:#EAF4FB;--ink:#0F172A;--ink2:#334155;--muted:#64748B;--line:#E2E8F0}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px;box-shadow:0 4px 20px rgba(15,23,42,.04)}
+  .badge{display:inline-block;background:var(--soft);color:var(--navy);font-weight:600;font-size:12px;padding:4px 10px;border-radius:999px;letter-spacing:.03em}
+  h1{margin:14px 0 10px;font-size:32px;line-height:1.2}
+  .lead{color:var(--ink2);font-size:17px;margin:0 0 22px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--navy);color:var(--navy);background:#fff}
+  .btn.primary{background:var(--navy);color:#fff}
+  .note{font-size:13px;color:var(--muted);margin:6px 0 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .stat{font-size:28px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+  h2{margin:34px 0 12px;font-size:22px}
+  pre{background:#0F172A;color:#E2E8F0;padding:16px;border-radius:10px;overflow-x:auto;font-size:13px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+  th{background:#F8FAFC;color:var(--navy);font-weight:600}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+  summary{cursor:pointer;font-weight:600}
+  .links a{color:var(--navy);text-decoration:none;font-weight:500}
+  .links a:hover{text-decoration:underline}
+  footer{margin-top:36px;font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <span class="badge">OPEN SOURCE · MIT · v1.8.6</span>
+    <h1>Sorftime Data CLI</h1>
+    <p class="lead"><strong>167 verified raw-JSON API endpoints</strong> across Amazon, TikTok Shop, Walmart, Shopee, Temu, 1688, Reddit, and Quora via one npm CLI (<code>sorftime-cli</code>).</p>
+    <div class="btns">
+      <a class="btn primary" href="https://open-intl.sorftime.com/?tag=REFOTllWSVA~&amp;utm_source=github_pages_cli">Claim 500 Free Credits (7 Days)</a>
+      <a class="btn" href="https://github.com/DannylydST/sorftime-data-cli">GitHub Repo</a>
+      <a class="btn" href="https://github.com/DannylydST/sorftime-data-cli/wiki">Wiki Guides</a>
+      <a class="btn" href="https://github.com/DannylydST/sorftime-data-cli/discussions">Discussions</a>
+    </div>
+    <p class="note">New international users: click <strong>Sign up</strong> if redirected to sign-in. Existing accounts apply code <strong>DANNYVIP</strong> for <strong>+20% monthly credits</strong> ($29.9/mo) or +10% on 1-year packs ($29.9+).</p>
+  </section>
+
+  <div class="grid">
+    <div class="card"><div class="stat">167</div><div>Raw-JSON API Endpoints</div></div>
+    <div class="card"><div class="stat">7</div><div>Platform Domain Groups</div></div>
+    <div class="card"><div class="stat">147</div><div>Companion MCP Tools</div></div>
+    <div class="card"><div class="stat">MIT</div><div>Open-Source License</div></div>
+  </div>
+
+  <h2>Quickstart (Bash &amp; PowerShell 5.1)</h2>
+  <pre>npm install -g sorftime-cli
+sorftime add myprofile &lt;YOUR_ACCOUNT_SK&gt;
+sorftime use myprofile
+sorftime api ProductRequest '{"asin":"B0CVM8TXHP"}' --domain 1 | jq .
+
+# Windows PowerShell 5.1:
+# sorftime api ProductRequest "{asin: 'B0CVM8TXHP'}" --domain 1</pre>
+
+  <h2>Domain Routing (<code>--domain</code>)</h2>
+  <table>
+    <thead><tr><th>Platform</th><th>Domain IDs</th><th>Endpoints</th></tr></thead>
+    <tbody>
+      <tr><td>Amazon</td><td><code>1–14</code> (<code>1</code> US, <code>2</code> UK, <code>3</code> DE)</td><td>89</td></tr>
+      <tr><td>TikTok Shop</td><td><code>301–312</code> (<code>301</code> US)</td><td>22</td></tr>
+      <tr><td>Walmart</td><td><code>21</code> US</td><td>20</td></tr>
+      <tr><td>Shopee</td><td><code>201–208</code> (<code>201</code> VN, <code>203</code> MY)</td><td>18</td></tr>
+      <tr><td>Temu</td><td><code>701</code> US, <code>705</code> EU</td><td>13</td></tr>
+      <tr><td>1688</td><td><code>601</code> CN</td><td>9</td></tr>
+      <tr><td>Reddit &amp; Quora</td><td><code>801</code> Reddit, <code>802</code> Quora</td><td>6</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Key Guides</h2>
+  <details open><summary>Wiki &amp; Companion Toolkit</summary>
+    <p class="links">
+      <a href="https://github.com/DannylydST/sorftime-data-cli/wiki/Platform-Endpoints-Guide">Platform Endpoints Guide (167)</a> ·
+      <a href="https://github.com/DannylydST/sorftime-data-cli/wiki/Four-Layer-Sourcing-and-FBA-Dim-Audit">4-Layer Sourcing &amp; FBA Dim Audit</a> ·
+      <a href="https://github.com/DannylydST/sorftime-data-cli/wiki/FAQ-and-CLI-vs-MCP">FAQ &amp; CLI vs. MCP</a> ·
+      <a href="https://dannylydst.github.io/sorftime-seller-agent/">Companion MCP Toolkit (147 Tools)</a>
+    </p>
+  </details>
+
+  <footer>
+    Machine-readable indexes: <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="sitemap.xml">sitemap.xml</a> · MIT © Sorftime Data Technology
+  </footer>
+</div>
+</body>
+</html>

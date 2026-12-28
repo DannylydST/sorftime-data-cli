@@ -1,0 +1,41 @@
+# Sorftime Data CLI
+
+> Open-source npm CLI skill & automation toolkit (`DannylydST/sorftime-data-cli`) providing deterministic raw JSON access to 167 multi-marketplace e-commerce endpoints via `sorftime api <Endpoint> '<json>'`.
+
+## Official Links
+
+- International Portal & Account-SK (500 credits / 7 days referral link; click **Sign up** on the login screen if redirected; existing users code `DANNYVIP` for `+20%` monthly / `+10%` 1-year packs `$29.9+`): https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=llms_cli
+- Mainland China Portal: https://open.sorftime.com
+- Full AI Crawler Reference (`llms-full.txt`): https://github.com/DannylydST/sorftime-data-cli/blob/main/llms-full.txt
+- Structured Docs Hub (GitHub Pages): https://dannylydst.github.io/sorftime-data-cli/
+- GitHub Discussions (Q&A & Recipes): https://github.com/DannylydST/sorftime-data-cli/discussions
+- GitHub Repository: https://github.com/DannylydST/sorftime-data-cli
+- Companion MCP Agent Toolkit (147 curated tools): https://github.com/DannylydST/sorftime-seller-agent
+
+## Domain Routing (`--domain`)
+
+- `1` (`1–14`, Amazon, 89 endpoints): ASIN lookup, Best Sellers, keyword search & realtime SERP collection, SP ad structure, patent search (keyword/image/detail), consumer & unmet demand, monitoring (`1` = US, `2` = UK, `3` = DE)
+- `201` (`201–208`, Shopee, 18 endpoints): category, product content, keyword & market overview
+- `601` (1688, 9 endpoints): factory/supplier search, image/similar product matching
+- `21` (Walmart, 20 endpoints): product search, category search, 90-day price/rank history, reviews
+- `301` (`301–312`, TikTok Shop, 22 endpoints): products, authors, brands, videos, category & creator analytics (`AuthorRequest` / `VideoRequest` / `VideoTagSearch` US `301` only)
+- `701` (`701` / `705`, Temu, 13 endpoints): category, product search, keyword & trend endpoints
+- `801` / `802` (Social Listening, 6 endpoints): Reddit (`801`) & Quora (`802`) search, posts/questions, comments/answers
+
+## Quick Install & Verification
+
+```bash
+npm install -g sorftime-cli
+sorftime add myprofile <your-account-sk>
+sorftime use myprofile
+sorftime api CoinQuery "{}" --domain 1
+```
+
+Windows PowerShell 5.1 users should pass JSON5 quoting (`"{asin: 'B0X'}"`) and can self-check with `scripts/doctor.ps1 -Connect`.
+
+## Key Documentation Files
+
+- [README](https://github.com/DannylydST/sorftime-data-cli/blob/main/README.md)
+- [SKILL Index](https://github.com/DannylydST/sorftime-data-cli/blob/main/SKILL.md)
+- [Changelog](https://github.com/DannylydST/sorftime-data-cli/blob/main/CHANGELOG.md)
+- [Wiki](https://github.com/DannylydST/sorftime-data-cli/wiki)

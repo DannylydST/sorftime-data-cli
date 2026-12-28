@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dannylydst.github.io/sorftime-data-cli/sitemap.xml
