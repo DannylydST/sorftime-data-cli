@@ -45,7 +45,7 @@ if command -v sorftime >/dev/null 2>&1; then
   check "sorftime CLI installed (v${ver})" 0
 else
   check "sorftime CLI installed" 1 \
-    "Run: npm install -g sorftime-cli  (then: sorftime add <profile> <api-key>)  — no account? 500 credits/7d at https://open-intl.sorftime.com/?tag=REFOTllWSVA~ (existing: DANNYVIP)"
+    "Run: npm install -g sorftime-cli  (then: sorftime add <profile> <api-key>)  — no account? 500 credits/7d at https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=skill_cli (existing: DANNYVIP)"
 fi
 
 # 3. jq (optional)
