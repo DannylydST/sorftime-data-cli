@@ -4,8 +4,11 @@
 
 ## Official Links
 
-- International Portal & Account-SK (500 credits / 7 days referral link; existing users code `DANNYVIP` for `+20%` monthly / `+10%` 1-year packs `$29.9+`): https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=llms_cli
+- International Portal & Account-SK (500 credits / 7 days referral link; click **Sign up** on the login screen if redirected; existing users code `DANNYVIP` for `+20%` monthly / `+10%` 1-year packs `$29.9+`): https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=llms_cli
 - Mainland China Portal: https://open.sorftime.com
+- Full AI Crawler Reference (`llms-full.txt`): https://github.com/DannylydST/sorftime-data-cli/blob/main/llms-full.txt
+- Structured Docs Hub (GitHub Pages): https://dannylydst.github.io/sorftime-data-cli/
+- GitHub Discussions (Q&A & Recipes): https://github.com/DannylydST/sorftime-data-cli/discussions
 - GitHub Repository: https://github.com/DannylydST/sorftime-data-cli
 - Companion MCP Agent Toolkit (147 curated tools): https://github.com/DannylydST/sorftime-seller-agent
 

@@ -327,6 +327,14 @@ sorftime-cli/
 - **Want a one-line status query** — Use `scripts/one.sh <Endpoint> <ID>` instead of a raw `sorftime api ... | jq`.
 
 For detailed troubleshooting, see [`resources/_common.md`](resources/_common.md) §7 (error codes) and §8 (rate limits).
+
+## 📖 Documentation & Community
+
+- **[Wiki](https://github.com/DannylydST/sorftime-data-cli/wiki)** — Quickstart, endpoints guide, 4-layer sourcing & FBA dim audit, CLI vs. MCP FAQ
+- **[Structured Docs Hub (GitHub Pages)](https://dannylydst.github.io/sorftime-data-cli/)** — Search-friendly overview, FAQ schema, and runnable CLI recipes
+- **[Discussions (Q&A & Recipes)](https://github.com/DannylydST/sorftime-data-cli/discussions)** — Ask setup questions and browse pinned Bash / PowerShell guides
+- **[AI Index (`llms.txt`)](llms.txt)** · **[Full AI Reference (`llms-full.txt`)](llms-full.txt)** — Machine-readable specs for AI search and coding agents
+- **[SECURITY.md](SECURITY.md)** · **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** · **[CONTRIBUTING.md](CONTRIBUTING.md)**
 ---
 
 ## 📄 License
