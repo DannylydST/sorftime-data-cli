@@ -10,7 +10,7 @@
 >
 > One npm package. One unified command: `sorftime api <Endpoint> '<json>'`. Works with any AI agent and any automation pipeline. Open source.
 >
-> 🎁 **New accounts**: [Claim 500 free credits / 7 days (2.5× standard, CLI & MCP shared) →](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_cli) (activate via Stripe or PayPal on Quick Start — enough for `16` full US 3-marketplace runs or `4` full Go/No-Go audits).
+> 🎁 **New accounts**: [Claim 500 free credits / 7 days (2.5× standard, CLI & MCP shared) →](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_cli) (opens the portal sign-in page — click **Sign up** with email or Google, then activate via Stripe or PayPal on Quick Start — enough for `16` full US 3-marketplace runs or `4` full Go/No-Go audits).
 > 💎 **Existing accounts**: enter code **`DANNYVIP`** on Purchase Points for **+5,000 credits/mo (+20%)** on the `$29.9/mo` plan or **+10% bonus** on 1-year packs (`$29.9+`; excludes `$9.9` first-order special).
 
 ## 🆕 What's New (December 18, 2026) — v1.8.6: 19 New Endpoints (Consumer Demand · Unmet Demand · Low-Price Products · By-Name Search)
