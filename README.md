@@ -1,17 +1,86 @@
-# Sorftime Data CLI — Multi-Marketplace E-Commerce Data API for AI Agents & Developers
+# Sorftime Data CLI — Automate the Profit & Survival Checks Winning Sellers Run Daily
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/DannylydST/sorftime-data-cli?label=Release&color=blue)](https://github.com/DannylydST/sorftime-data-cli/releases/latest)
-[![Endpoints](https://img.shields.io/badge/API%20Endpoints-167%20unique-orange)](resources/_endpoints-index.md)
+[![Live Seller Data](https://img.shields.io/badge/Live%20Seller%20Data-JSON%20CLI%20%C2%B7%20Cron--Ready-orange)](resources/_endpoints-index.md)
 [![npm](https://img.shields.io/badge/npm-sorftime--cli-red)](https://www.npmjs.com/package/sorftime-cli)
 [![Free Trial](https://img.shields.io/badge/Free%20Trial-500%20Credits%20%287d%29-brightgreen)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_cli)
 
-> **Scriptable access to 167 data endpoints across Amazon, Shopee, Walmart, 1688, Temu, TikTok, and social media (Reddit/Quora)** — batch ASIN queries, category Best Sellers, keyword research, realtime SERP collection, patent search, hijacker monitoring, variation sales, creator analytics.
+> **Stop scraping brittle marketplace HTML or paying $200–$300/mo for manual dashboard tabs.** Run deterministic, cron-ready JSON checks for hijacker watch, rival Sponsored Products ad maps, batch low-ad demand scans, 1688-to-retail spreads, and pre-deposit design-patent or shopper return Go/No-Go across Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, and Reddit/Quora.
 >
-> One npm package. One unified command: `sorftime api <Endpoint> '<json>'`. Works with any AI agent and any automation pipeline. Open source.
+> One npm CLI (`sorftime api <Endpoint> '<json>'`). MIT open source. Built for cron jobs, Python/Node ETL pipelines, seller ops teams, and AI agents.
 >
 > 🎁 **New accounts**: [Claim 500 free credits / 7 days (2.5× standard, CLI & MCP shared) →](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_cli) (opens the portal sign-in page — click **Sign up** with email or Google, then activate via Stripe or PayPal on Quick Start — enough for `16` full US 3-marketplace runs or `4` full Go/No-Go audits).
 > 💎 **Existing accounts**: enter code **`DANNYVIP`** on Purchase Points for **+5,000 credits/mo (+20%)** on the `$29.9/mo` plan or **+10% bonus** on 1-year packs (`$29.9+`; excludes `$9.9` first-order special).
+
+## Automate the 5 Profit & Survival Checks Winning Sellers Run Daily
+
+1. **Overnight Hijacker & Buy Box Watch** (`ProductSellerSubscription` / `ProductSellerTasks`) — Catch unauthorized sellers before morning revenue drops.
+2. **Rival SP Ad Keyword Teardown** (`ProductSPAdStructure`) — Export competitor Sponsored Products keywords, ad groups & campaigns straight to JSON/CSV.
+3. **Batch Low-Ad & Unmet-Demand Discovery** (`ConsumerDemandMarketSearch` / `CategorySearchFromLowPriceMarket`) — Screen hundreds of niches on schedule without clicking UI filters.
+4. **1688 Factory-to-Retail Price-Gap Scanner** (`ProductSearchFromImage` / `ProductSearchFromName` on `--domain 601` vs Amazon / Walmart / TikTok Shop) — Track landed spreads automatically.
+5. **Pre-Deposit Design Patent & Shopper Return Go/No-Go** (`PatentSearchFromImage` / `PatentSearchFromKeyword` + `UnmetDemandReturnReasons`) — Gate every sourcing sheet before wiring deposits.
+
+---
+
+## Why Sorftime Data CLI — the raw data foundation behind Sorftime's AI agents
+
+Sorftime serves multi-marketplace e-commerce data through two access modes. Both draw from the same 9-years-of-seller-data supply chain across 40+ marketplaces — but they serve different jobs:
+
+| | **Sorftime Seller Agent** (MCP) | **Sorftime Data CLI** (this project) |
+|---|---|---|
+| Best for | Sellers & AI agents — out-of-the-box marketplace intelligence | Developers, data teams & enterprises — building on raw data |
+| Data access | Curated tool calls, structured for agents | **Every endpoint, every field, raw JSON** |
+| Automation | Runs inside an AI agent session | **Any pipeline**: cron, CI, shell, Python/Node, Airflow |
+| Determinism | Agent interprets every call | **Reproducible**: same request → same JSON, always |
+| Volume | Per-interaction | **Thousands of records per run** — `batch.sh` rate-limit-safe, resumable |
+| Cost control | Per-call agent overhead | Direct metering + local caching (e.g. CategoryTree → file) |
+| Customization | Tool-defined parameters | **Every parameter, every combination** — pipe straight into `jq` / Python |
+
+**The CLI is the foundation.** The MCP agent is one consumer of this data; the CLI gives you the complete, scriptable, deterministic source. If you are building automation, ETL pipelines, internal dashboards, or monitoring — start here. [Sorftime Seller Agent (MCP)](https://github.com/DannylydST/sorftime-seller-agent) is the right choice when you want the intelligence layer out of the box.
+
+---
+
+## Installation
+
+**No account yet?** Register via [open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_cli](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_cli) — sign up with Google or email and activate via Stripe or PayPal on Quick Start to claim **500 free credits / 7 days** (`2.5×` default `200`, shared across CLI & MCP). Already have an international account? Enter code **`DANNYVIP`** on Purchase Points for **+5,000 credits/mo (+20%)** on `$29.9/mo` or **+10% bonus** on 1-year packs (`$29.9+`; excludes `$9.9` first-order special). Mainland-China users: [open.sorftime.com](https://open.sorftime.com) (phone/WeChat sign-up, CNY payment); both sites issue the Account-SK used by the same CLI gateway.
+
+```bash
+npm install -g sorftime-cli
+# Mainland China and npm is slow? Add: --registry=https://registry.npmmirror.com
+
+# Configure a profile (Account-SK from your Sorftime dashboard — open-intl.sorftime.com or open.sorftime.com)
+sorftime add myprofile <your-account-sk>
+sorftime use myprofile
+```
+
+**Self-check**: `bash scripts/doctor.sh --connect` verifies install, profile, and live connectivity — and tells you exactly what to fix if anything is missing. On Windows without Git Bash, run the native PowerShell equivalent: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/doctor.ps1 -Connect`.
+
+---
+
+## 5-minute Quickstart
+
+```bash
+# 1. Query the category Best Seller Top 100
+sorftime api CategoryRequest '{"nodeId": "3743561"}' --domain 1
+
+# 2. Query a single product's details
+sorftime api ProductRequest '{"asin": "B0CVM8TXHP"}' --domain 1
+
+# 3. Query the details of the keyword "power bank"
+sorftime api KeywordRequest '{"keyword": "power bank"}' --domain 1
+
+# 4. Multi-condition combined filter (keyword: power bank + price range: 20-50 + monthly sales > 500)
+sorftime api ProductSearch '{"keyword":"power bank","PriceRangeMin":20,"PriceRangeMax":50,"MonthSaleVolumeRangeMin":500}' --domain 1
+```
+
+For raw CLI output (progress lines on stderr, JSON on stdout), pipe through `scripts/call.sh` instead — it drops the noise and pretty-prints the JSON, plus returns a meaningful exit code.
+
+---
+
+
+<details>
+<summary>Release History (v1.4.0 – v1.8.6)</summary>
 
 ## 🆕 What's New (December 18, 2026) — v1.8.6: 19 New Endpoints (Consumer Demand · Unmet Demand · Low-Price Products · By-Name Search)
 
@@ -90,58 +159,7 @@ For the full index (discovery path, recipes, all endpoint references), see [SKIL
 
 ---
 
-## Why Sorftime Data CLI — the raw data foundation behind Sorftime's AI agents
-
-Sorftime serves multi-marketplace e-commerce data through two access modes. Both draw from the same 9-years-of-seller-data supply chain across 40+ marketplaces — but they serve different jobs:
-
-| | **Sorftime Seller Agent** (MCP) | **Sorftime Data CLI** (this project) |
-|---|---|---|
-| Best for | Sellers & AI agents — out-of-the-box marketplace intelligence | Developers, data teams & enterprises — building on raw data |
-| Data access | Curated tool calls, structured for agents | **All 167 endpoints, every field, raw JSON** |
-| Automation | Runs inside an AI agent session | **Any pipeline**: cron, CI, shell, Python/Node, Airflow |
-| Determinism | Agent interprets every call | **Reproducible**: same request → same JSON, always |
-| Volume | Per-interaction | **Thousands of records per run** — `batch.sh` rate-limit-safe, resumable |
-| Cost control | Per-call agent overhead | Direct metering + local caching (e.g. CategoryTree → file) |
-| Customization | Tool-defined parameters | **Every parameter, every combination** — pipe straight into `jq` / Python |
-
-**The CLI is the foundation.** The MCP agent is one consumer of this data; the CLI gives you the complete, scriptable, deterministic source. If you are building automation, ETL pipelines, internal dashboards, or monitoring — start here. [Sorftime Seller Agent (MCP)](https://github.com/DannylydST/sorftime-seller-agent) is the right choice when you want the intelligence layer out of the box.
-
----
-
-## Installation
-
-**No account yet?** Register via [open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_cli](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_cli) — sign up with Google or email and activate via Stripe or PayPal on Quick Start to claim **500 free credits / 7 days** (`2.5×` default `200`, shared across CLI & MCP). Already have an international account? Enter code **`DANNYVIP`** on Purchase Points for **+5,000 credits/mo (+20%)** on `$29.9/mo` or **+10% bonus** on 1-year packs (`$29.9+`; excludes `$9.9` first-order special). Mainland-China users: [open.sorftime.com](https://open.sorftime.com) (phone/WeChat sign-up, CNY payment); both sites issue the Account-SK used by the same CLI gateway.
-
-```bash
-npm install -g sorftime-cli
-# Mainland China and npm is slow? Add: --registry=https://registry.npmmirror.com
-
-# Configure a profile (Account-SK from your Sorftime dashboard — open-intl.sorftime.com or open.sorftime.com)
-sorftime add myprofile <your-account-sk>
-sorftime use myprofile
-```
-
-**Self-check**: `bash scripts/doctor.sh --connect` verifies install, profile, and live connectivity — and tells you exactly what to fix if anything is missing. On Windows without Git Bash, run the native PowerShell equivalent: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/doctor.ps1 -Connect`.
-
----
-
-## 5-minute Quickstart
-
-```bash
-# 1. Query the category Best Seller Top 100
-sorftime api CategoryRequest '{"nodeId": "3743561"}' --domain 1
-
-# 2. Query a single product's details
-sorftime api ProductRequest '{"asin": "B0CVM8TXHP"}' --domain 1
-
-# 3. Query the details of the keyword "power bank"
-sorftime api KeywordRequest '{"keyword": "power bank"}' --domain 1
-
-# 4. Multi-condition combined filter (keyword: power bank + price range: 20-50 + monthly sales > 500)
-sorftime api ProductSearch '{"keyword":"power bank","PriceRangeMin":20,"PriceRangeMax":50,"MonthSaleVolumeRangeMin":500}' --domain 1
-```
-
-For raw CLI output (progress lines on stderr, JSON on stdout), pipe through `scripts/call.sh` instead — it drops the noise and pretty-prints the JSON, plus returns a meaningful exit code.
+</details>
 
 ---
 
