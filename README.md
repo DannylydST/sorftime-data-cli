@@ -6,7 +6,7 @@
 [![npm](https://img.shields.io/badge/npm-sorftime--cli-red)](https://www.npmjs.com/package/sorftime-cli)
 [![Free Trial](https://img.shields.io/badge/Free%20Trial-500%20Credits%20%287d%29-brightgreen)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_cli)
 
-> **Built by active cross-border sellers running our own global stores on this exact stack daily.** Stop scraping brittle marketplace HTML or paying $200–$300/mo for manual dashboard tabs. Powered by **continuously expanding multi-platform coverage and 160+ data dimensions** (Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, and Reddit/Quora — check live index regularly for new additions), run deterministic, cron-ready JSON checks for hijacker watch, rival Sponsored Products ad maps, batch low-ad demand scans, 1688-to-retail spreads, and pre-deposit design-patent or shopper return Go/No-Go.
+> **Built by active cross-border sellers running our own global stores on this exact stack daily.** Backed by **10 years of top-seller playbooks & 160+ data dimensions** with **continuously expanding multi-platform coverage** (Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, and Reddit/Quora — check live index regularly for new additions). Stop scraping brittle marketplace HTML or paying $200–$300/mo for manual dashboard tabs — run deterministic, cron-ready JSON checks for hijacker watch, rival Sponsored Products ad maps, batch low-ad demand scans, 1688-to-retail spreads, and pre-deposit design-patent or shopper return Go/No-Go.
 >
 > One npm CLI (`sorftime api <Endpoint> '<json>'`). MIT open source. Built for cron jobs, Python/Node ETL pipelines, seller ops teams, and AI agents.
 >
@@ -25,7 +25,7 @@
 
 ## Why Sorftime Data CLI — the raw data foundation behind Sorftime's AI agents
 
-Sorftime serves multi-marketplace e-commerce data through two access modes. Both draw from the same 9-years-of-seller-data supply chain across 40+ marketplaces — but they serve different jobs:
+Sorftime serves multi-marketplace e-commerce data through two access modes. Both draw from the same 10-year top-seller data & methodology supply chain across 40+ marketplaces — but they serve different jobs:
 
 | | **Sorftime Seller Agent** (MCP) | **Sorftime Data CLI** (this project) |
 |---|---|---|
