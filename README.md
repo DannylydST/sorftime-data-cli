@@ -114,7 +114,7 @@ For raw CLI output (progress lines on stderr, JSON on stdout), pipe through `scr
 ## 🆕 What's New (October 27, 2026) — v1.8.0: Patent Endpoints + Keyword Type Fields
 
 - **⚖️ +3 Amazon patent endpoints** (live-verified): `PatentSearchFromImage` (design-patent image search, up to 100 hits with `Similarity`; `QueryMode` is effectively required), `PatentSearchFromKeyword` (keyword/company/person/publication-number search, ≤30 per page, filters for patent type/legal status/country/applicant/classification), `PatentRequest` (full detail by publication number — type, inventor, LOC/IPC/CPC classes, legal status, dates, images). Data via Zhihuiya. New guide: [`resources/amazon-patent-api.md`](resources/amazon-patent-api.md).
-- **🔎 `ASINRequestKeyword` new response fields**: `KeywordType` (array, e.g. 转化平稳词/主要流量词) and `OrganicTrafficRatio` (traffic contribution %), plus top-level `SearchConversionRate`.
+- **🔎 `ASINRequestKeyword` new response fields**: `KeywordType` (array, e.g. steady-conversion / primary-traffic labels returned by the API) and `OrganicTrafficRatio` (traffic contribution %), plus top-level `SearchConversionRate`.
 - **✅ Endpoint count: 136 → 139** (Amazon 64 → 67).
 - **[Full changelog →](CHANGELOG.md)**
 

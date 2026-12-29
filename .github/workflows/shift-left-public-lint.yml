@@ -1,0 +1,19 @@
+name: shift-left-public-lint
+
+on:
+  push:
+    branches: [main, gh-pages]
+  pull_request:
+    branches: [main, gh-pages]
+  workflow_dispatch:
+
+jobs:
+  public-surface-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Shift-Left public surface lint
+        run: python scripts/lint_public_surfaces.py --root .
