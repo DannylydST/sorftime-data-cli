@@ -3,16 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sorftime Data CLI — 167 Multi-Marketplace Raw JSON Endpoints</title>
-<meta name="description" content="Open-source MIT-licensed npm CLI providing deterministic raw-JSON access to 167 e-commerce API endpoints across Amazon, TikTok Shop, Walmart, Shopee, Temu, 1688, Reddit, and Quora.">
+<title>Sorftime Data CLI — Automate Daily Seller Profit, Price-Gap &amp; Survival Checks</title>
+<meta name="description" content="Stop scraping brittle HTML or paying $200–$300/mo for manual seller tabs. Automate daily hijacker watch, rival SP ad teardowns, 1688-to-retail spreads, design-patent screens &amp; shopper return-reason Go/No-Go checks with one MIT open-source JSON CLI. 500 free credits (7d).">
 <link rel="canonical" href="https://dannylydst.github.io/sorftime-data-cli/">
-<meta property="og:title" content="Sorftime Data CLI — 167 Multi-Marketplace Raw JSON Endpoints">
-<meta property="og:description" content="Scriptable npm CLI (sorftime-cli) for ETL pipelines, batch ASIN research, 1688 carton checks, and patent screening. MIT open source.">
+<meta property="og:title" content="Sorftime Data CLI — Automate the Profit &amp; Survival Checks Winning Sellers Run Daily">
+<meta property="og:description" content="Run deterministic cron &amp; agent checks for rival SP ads, hijacker alerts, 1688-to-retail spreads, design patents &amp; shopper return traps — without brittle scrapers or $300/mo seats.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dannylydst.github.io/sorftime-data-cli/">
+<meta property="og:image" content="https://dannylydst.github.io/sorftime-data-cli/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sorftime Data CLI — 167 Raw JSON Endpoints">
-<meta name="twitter:description" content="Deterministic multi-marketplace e-commerce data foundation via npm install -g sorftime-cli.">
+<meta name="twitter:title" content="Sorftime Data CLI — Automate Daily Seller Profit &amp; Risk Checks">
+<meta name="twitter:description" content="Scriptable JSON CLI for rival SP ads, hijacker watch, 1688 price gaps &amp; pre-deposit patent/return Go/No-Go across global marketplaces. MIT open source · 500 free credits (7d).">
+<meta name="twitter:image" content="https://dannylydst.github.io/sorftime-data-cli/og-card.png">
+<!-- X conversion tracking base code -->
+<script>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('config','ronno');
+</script>
+<!-- End X conversion tracking base code -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,7 +38,7 @@
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://dannylydst.github.io/sorftime-data-cli/",
       "codeRepository": "https://github.com/DannylydST/sorftime-data-cli",
-      "description": "Open-source npm CLI exposing 167 deterministic raw-JSON API endpoints across Amazon, TikTok Shop, Walmart, Shopee, Temu, 1688, Reddit, and Quora.",
+      "description": "Open-source MIT deterministic JSON CLI for automating daily seller profit and survival checks: hijacker watch, rival SP ad teardowns, batch low-ad demand discovery, 1688-to-retail spreads, design-patent screening, and 6-month shopper return-reason audits across Amazon, TikTok Shop, Walmart, Shopee, Temu, 1688, Reddit, and Quora.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -36,21 +48,16 @@
     },
     {
       "@type": "HowTo",
-      "name": "Install and Run sorftime-cli",
+      "name": "Automate Daily Seller Profit, Price-Gap & Survival Checks With sorftime-cli",
       "step": [
         { "@type": "HowToStep", "name": "Install npm package", "text": "Run npm install -g sorftime-cli." },
         { "@type": "HowToStep", "name": "Configure Account-SK", "text": "Claim 500 free credits / 7 days at https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_pages_cli (click Sign up if redirected) and run sorftime add myprofile <ACCOUNT_SK> && sorftime use myprofile." },
-        { "@type": "HowToStep", "name": "Query raw JSON", "text": "Run sorftime api ProductRequest '{\"asin\":\"B0CVM8TXHP\"}' --domain 1 | jq ." }
+        { "@type": "HowToStep", "name": "Automate seller checks", "text": "Schedule deterministic JSON checks for rival SP ad maps (ProductSPAdStructure), hijacker monitoring (ProductSellerTasks), 1688 spreads (--domain 601), and design-patent/return Go/No-Go." }
       ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How many endpoints does sorftime-data-cli expose?",
-          "acceptedAnswer": { "@type": "Answer", "text": "167 verified raw-JSON API endpoints across Amazon (89), TikTok Shop (22), Walmart (20), Shopee (18), Temu (13), 1688 (9), and Reddit/Quora (6)." }
-        },
         {
           "@type": "Question",
           "name": "How do I avoid quoting errors on Windows PowerShell 5.1?",
@@ -59,7 +66,12 @@
         {
           "@type": "Question",
           "name": "When should I pick CLI over MCP?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Use sorftime-data-cli for cron monitoring, CI jobs, batch ASIN loops, and ETL scripts. Use sorftime-seller-agent (147 MCP tools) for conversational research inside AI coding agents." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Use sorftime-data-cli for cron monitoring, CI jobs, batch ASIN loops, and ETL scripts. Use sorftime-seller-agent for conversational research inside AI coding agents." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which marketplaces and technical endpoints are included?",
+          "acceptedAnswer": { "@type": "Answer", "text": "167 verified raw-JSON API endpoints across Amazon (domain 1-14, 89 endpoints), TikTok Shop (301-312, 22), Walmart (21, 20), Shopee (201-208, 18), Temu (701/705, 13), 1688 (601, 9), and Reddit/Quora (801/802, 6)." }
         }
       ]
     }
@@ -80,7 +92,11 @@
   .note{font-size:13px;color:var(--muted);margin:6px 0 0}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-  .stat{font-size:28px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+  .outcome-title{font-size:18px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .outcome-desc{font-size:14px;color:var(--ink2);line-height:1.5;margin:0}
+  .cmd-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .cmd-card h3{margin:0 0 8px;font-size:16px;color:var(--ink)}
+  .cmd-card pre{margin:0;padding:12px 14px;font-size:12.5px}
   h2{margin:34px 0 12px;font-size:22px}
   pre{background:#0F172A;color:#E2E8F0;padding:16px;border-radius:10px;overflow-x:auto;font-size:13px}
   table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -96,23 +112,39 @@
 <body>
 <div class="wrap">
   <section class="hero">
-    <span class="badge">OPEN SOURCE · MIT · v1.8.6</span>
-    <h1>Sorftime Data CLI</h1>
-    <p class="lead"><strong>167 verified raw-JSON API endpoints</strong> across Amazon, TikTok Shop, Walmart, Shopee, Temu, 1688, Reddit, and Quora via one npm CLI (<code>sorftime-cli</code>).</p>
+    <span class="badge">AUTOMATED SELLER INTELLIGENCE · MIT OPEN SOURCE</span>
+    <h1>Automate the Profit &amp; Survival Checks Winning Sellers Run Daily.</h1>
+    <p class="lead">Stop scraping brittle marketplace HTML or paying <strong>$200–$300/mo</strong> for manual dashboard seats. Pipe deterministic live JSON for <strong>rival SP ads, hijacker alerts, 1688-to-retail spreads, design patents, and shopper return traps</strong> straight into cron jobs, Python/Node pipelines, or AI agents.</p>
     <div class="btns">
       <a class="btn primary" href="https://open-intl.sorftime.com/?tag=REFOTllWSVA~&amp;utm_source=github_pages_cli">Claim 500 Free Credits (7 Days)</a>
       <a class="btn" href="https://github.com/DannylydST/sorftime-data-cli">GitHub Repo</a>
-      <a class="btn" href="https://github.com/DannylydST/sorftime-data-cli/wiki">Wiki Guides</a>
-      <a class="btn" href="https://github.com/DannylydST/sorftime-data-cli/discussions">Discussions</a>
+      <a class="btn" href="https://www.npmjs.com/package/sorftime-cli">npm Package</a>
+      <a class="btn" href="https://dannylydst.github.io/sorftime-seller-agent/">Seller Agent MCP</a>
     </div>
     <p class="note">New international users: click <strong>Sign up</strong> if redirected to sign-in. Existing accounts apply code <strong>DANNYVIP</strong> for <strong>+20% monthly credits</strong> ($29.9/mo) or +10% on 1-year packs ($29.9+).</p>
   </section>
 
   <div class="grid">
-    <div class="card"><div class="stat">167</div><div>Raw-JSON API Endpoints</div></div>
-    <div class="card"><div class="stat">7</div><div>Platform Domain Groups</div></div>
-    <div class="card"><div class="stat">147</div><div>Companion MCP Tools</div></div>
-    <div class="card"><div class="stat">MIT</div><div>Open-Source License</div></div>
+    <div class="card"><div class="outcome-title">Rival Ad &amp; Hijacker Watch</div><p class="outcome-desc">Schedule daily checks on competitor Sponsored Products campaigns and Buy Box hijackers before revenue leaks.</p></div>
+    <div class="card"><div class="outcome-title">Batch Price-Gap Scans</div><p class="outcome-desc">Compare 1688 factory quotes against Amazon, Walmart, TikTok Shop &amp; TEMU retail spreads in resumable batch loops.</p></div>
+    <div class="card"><div class="outcome-title">Pre-Deposit Go/No-Go</div><p class="outcome-desc">Automate US/EU photo design-patent screening and 6-month shopper return-reason audits before wiring factory cash.</p></div>
+    <div class="card"><div class="outcome-title">Deterministic JSON CLI</div><p class="outcome-desc">One npm CLI with clean stdout for jq, Python, Airflow &amp; CI. Start with 500 free credits (7d) + code DANNYVIP (+20%).</p></div>
+  </div>
+
+  <h2>What Seller Teams Automate in 1 Command</h2>
+  <div class="cmd-card">
+    <h3>1. Reverse-Engineer a Rival's Sponsored Products Ad Map</h3>
+    <pre>sorftime api ProductSPAdStructure '{"Asin":"B0CVM8TXHP","Site":1,"Page":1}' --domain 1 | jq '.Data'</pre>
+  </div>
+  <div class="cmd-card">
+    <h3>2. Pre-Deposit Design-Patent &amp; Return-Reason Audit</h3>
+    <pre>sorftime api PatentSearchFromKeyword '{"Keyword":"silicone ice tray","Country":["US","EM"]}' --domain 1
+sorftime api UnmetDemandReturnReasons '{"DemandId":"&lt;DEMAND_ID&gt;"}' --domain 1</pre>
+  </div>
+  <div class="cmd-card">
+    <h3>3. Daily Hijacker Watch &amp; 1688 Sourcing Match</h3>
+    <pre>sorftime api ProductSellerTasks '{"pageIndex":1,"pageSize":20}' --domain 1
+sorftime api ProductSearchFromName '{"Name":"portable blender"}' --domain 601</pre>
   </div>
 
   <h2>Quickstart (Bash &amp; PowerShell 5.1)</h2>
@@ -126,25 +158,25 @@ sorftime api ProductRequest '{"asin":"B0CVM8TXHP"}' --domain 1 | jq .
 
   <h2>Domain Routing (<code>--domain</code>)</h2>
   <table>
-    <thead><tr><th>Platform</th><th>Domain IDs</th><th>Endpoints</th></tr></thead>
+    <thead><tr><th>Platform</th><th>Domain IDs</th><th>Coverage</th></tr></thead>
     <tbody>
-      <tr><td>Amazon</td><td><code>1–14</code> (<code>1</code> US, <code>2</code> UK, <code>3</code> DE)</td><td>89</td></tr>
-      <tr><td>TikTok Shop</td><td><code>301–312</code> (<code>301</code> US)</td><td>22</td></tr>
-      <tr><td>Walmart</td><td><code>21</code> US</td><td>20</td></tr>
-      <tr><td>Shopee</td><td><code>201–208</code> (<code>201</code> VN, <code>203</code> MY)</td><td>18</td></tr>
-      <tr><td>Temu</td><td><code>701</code> US, <code>705</code> EU</td><td>13</td></tr>
-      <tr><td>1688</td><td><code>601</code> CN</td><td>9</td></tr>
-      <tr><td>Reddit &amp; Quora</td><td><code>801</code> Reddit, <code>802</code> Quora</td><td>6</td></tr>
+      <tr><td>Amazon</td><td><code>1–14</code> (<code>1</code> US, <code>2</code> UK, <code>3</code> DE)</td><td>89 endpoints — ASIN, SP ads, patents, hijackers, unmet demand</td></tr>
+      <tr><td>TikTok Shop</td><td><code>301–312</code> (<code>301</code> US)</td><td>22 endpoints — products, creators, video velocity, shops</td></tr>
+      <tr><td>Walmart</td><td><code>21</code> US</td><td>20 endpoints — category reports, Rollback, retail spreads</td></tr>
+      <tr><td>Shopee</td><td><code>201–208</code> (<code>201</code> VN, <code>203</code> MY)</td><td>18 endpoints — category, product content, shops</td></tr>
+      <tr><td>Temu</td><td><code>701</code> US, <code>705</code> EU</td><td>13 endpoints — category trends, product search</td></tr>
+      <tr><td>1688</td><td><code>601</code> CN</td><td>9 endpoints — factory quotes, image &amp; similar SKU match</td></tr>
+      <tr><td>Reddit &amp; Quora</td><td><code>801</code> Reddit, <code>802</code> Quora</td><td>6 endpoints — shopper pain-point &amp; sentiment mining</td></tr>
     </tbody>
   </table>
 
   <h2>Key Guides</h2>
-  <details open><summary>Wiki &amp; Companion Toolkit</summary>
+  <details><summary>Wiki &amp; Companion Toolkit</summary>
     <p class="links">
       <a href="https://github.com/DannylydST/sorftime-data-cli/wiki/Platform-Endpoints-Guide">Platform Endpoints Guide (167)</a> ·
       <a href="https://github.com/DannylydST/sorftime-data-cli/wiki/Four-Layer-Sourcing-and-FBA-Dim-Audit">4-Layer Sourcing &amp; FBA Dim Audit</a> ·
       <a href="https://github.com/DannylydST/sorftime-data-cli/wiki/FAQ-and-CLI-vs-MCP">FAQ &amp; CLI vs. MCP</a> ·
-      <a href="https://dannylydst.github.io/sorftime-seller-agent/">Companion MCP Toolkit (147 Tools)</a>
+      <a href="https://dannylydst.github.io/sorftime-seller-agent/">Companion Seller Agent (MCP)</a>
     </p>
   </details>
 
@@ -152,5 +184,49 @@ sorftime api ProductRequest '{"asin":"B0CVM8TXHP"}' --domain 1 | jq .
     Machine-readable indexes: <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="sitemap.xml">sitemap.xml</a> · MIT © Sorftime Data Technology
   </footer>
 </div>
+<script>
+(function(){
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    var src = qs.get('utm_source');
+    var med = qs.get('utm_medium');
+    var camp = qs.get('utm_campaign');
+    var cont = qs.get('utm_content');
+    var links = document.querySelectorAll('a[href*="open-intl.sorftime.com"]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (src) {
+        var raw = a.getAttribute('href') || '';
+        var hashIdx = raw.indexOf('#');
+        var hash = hashIdx >= 0 ? raw.slice(hashIdx) : '';
+        var base = hashIdx >= 0 ? raw.slice(0, hashIdx) : raw;
+        var qIdx = base.indexOf('?');
+        var path = qIdx >= 0 ? base.slice(0, qIdx) : base;
+        var params = new URLSearchParams(qIdx >= 0 ? base.slice(qIdx + 1) : '');
+        // Preserve exact trailing "~" in tag parameter
+        var tagVal = params.get('tag');
+        params.delete('tag');
+        params.set('utm_source', src);
+        if (med) params.set('utm_medium', med);
+        if (camp) params.set('utm_campaign', camp);
+        if (cont) params.set('utm_content', cont);
+        var parts = [];
+        if (tagVal) parts.push('tag=' + tagVal);
+        params.forEach(function(v, k) {
+          parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+        });
+        a.setAttribute('href', path + '?' + parts.join('&') + hash);
+      }
+      a.addEventListener('click', function() {
+        try {
+          if (typeof window.twq === 'function') {
+            window.twq('track', 'Lead', { content_name: 'claim_500_credits_cli_cta' });
+          }
+        } catch (_) {}
+      });
+    }
+  } catch (_) {}
+})();
+</script>
 </body>
 </html>
