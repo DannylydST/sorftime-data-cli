@@ -1,6 +1,6 @@
 # Sorftime Data CLI
 
-> Open-source npm CLI skill & automation toolkit (`DannylydST/sorftime-data-cli`) providing deterministic raw JSON access to 167 multi-marketplace e-commerce endpoints via `sorftime api <Endpoint> '<json>'`.
+> Built by active cross-border sellers running our own global stores on this exact stack daily. Automate the profit & survival checks winning sellers run daily. Open-source MIT deterministic JSON CLI (sorftime-cli) for hijacker alerts, rival Sponsored Products ad maps, batch unmet-demand & low-ad scans, 1688-to-retail price gaps, design-patent screening, and 6-month shopper return reasons across Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, and Reddit/Quora. 500 free credits (7d) at https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=llms_cli (code DANNYVIP for +20% monthly).
 
 ## Official Links
 
