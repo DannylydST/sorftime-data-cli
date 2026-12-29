@@ -70,8 +70,8 @@ twq('config','ronno');
         },
         {
           "@type": "Question",
-          "name": "Which marketplaces and technical endpoints are included?",
-          "acceptedAnswer": { "@type": "Answer", "text": "167 verified raw-JSON API endpoints across Amazon (domain 1-14, 89 endpoints), TikTok Shop (301-312, 22), Walmart (21, 20), Shopee (201-208, 18), Temu (701/705, 13), 1688 (601, 9), and Reddit/Quora (801/802, 6)." }
+          "name": "Which marketplaces and data dimensions are covered?",
+          "acceptedAnswer": { "@type": "Answer", "text": "9 years of seller data across 160+ dimensions covering Amazon (domain 1-14), TikTok Shop (301-312), Walmart (21), Shopee (201-208), Temu (701/705), 1688 (601), and Reddit/Quora (801/802). Platform coverage expands regularly — check the live endpoints index for the latest additions." }
         }
       ]
     }
@@ -114,7 +114,7 @@ twq('config','ronno');
   <section class="hero">
     <span class="badge">BUILT BY ACTIVE CROSS-BORDER SELLERS · MIT OPEN SOURCE</span>
     <h1>Automate the Profit &amp; Survival Checks Winning Sellers Run Daily.</h1>
-    <p class="lead">Built by active cross-border sellers running our own global stores on this exact CLI daily. Stop scraping brittle HTML or paying <strong>$200–$300/mo</strong> for manual tabs — pipe deterministic JSON for <strong>rival SP ads, hijacker alerts, 1688-to-retail spreads, design patents &amp; shopper return traps</strong> into cron jobs or AI agents.</p>
+    <p class="lead">Built by active cross-border sellers running our own global stores on this exact CLI daily. Powered by <strong>continuously expanding multi-platform data (160+ dimensions)</strong> — stop scraping brittle HTML or paying <strong>$200–$300/mo</strong> for manual tabs. Pipe deterministic JSON for <strong>rival SP ads, hijacker alerts, 1688-to-retail spreads, design patents &amp; shopper return traps</strong> into cron jobs or AI agents.</p>
     <div class="btns">
       <a class="btn primary" href="https://open-intl.sorftime.com/?tag=REFOTllWSVA~&amp;utm_source=github_pages_cli">Claim 500 Free Credits (7 Days)</a>
       <a class="btn" href="https://github.com/DannylydST/sorftime-data-cli">GitHub Repo</a>
@@ -157,23 +157,24 @@ sorftime api ProductRequest '{"asin":"B0CVM8TXHP"}' --domain 1 | jq .
 # sorftime api ProductRequest "{asin: 'B0CVM8TXHP'}" --domain 1</pre>
 
   <h2>Domain Routing (<code>--domain</code>)</h2>
+  <p class="note" style="margin:0 0 12px">Platform coverage expands regularly — verify live additions in the repo endpoint index before building new pipelines.</p>
   <table>
-    <thead><tr><th>Platform</th><th>Domain IDs</th><th>Coverage</th></tr></thead>
+    <thead><tr><th>Platform</th><th>Domain IDs</th><th>Multi-Dimensional Coverage</th></tr></thead>
     <tbody>
-      <tr><td>Amazon</td><td><code>1–14</code> (<code>1</code> US, <code>2</code> UK, <code>3</code> DE)</td><td>89 endpoints — ASIN, SP ads, patents, hijackers, unmet demand</td></tr>
-      <tr><td>TikTok Shop</td><td><code>301–312</code> (<code>301</code> US)</td><td>22 endpoints — products, creators, video velocity, shops</td></tr>
-      <tr><td>Walmart</td><td><code>21</code> US</td><td>20 endpoints — category reports, Rollback, retail spreads</td></tr>
-      <tr><td>Shopee</td><td><code>201–208</code> (<code>201</code> VN, <code>203</code> MY)</td><td>18 endpoints — category, product content, shops</td></tr>
-      <tr><td>Temu</td><td><code>701</code> US, <code>705</code> EU</td><td>13 endpoints — category trends, product search</td></tr>
-      <tr><td>1688</td><td><code>601</code> CN</td><td>9 endpoints — factory quotes, image &amp; similar SKU match</td></tr>
-      <tr><td>Reddit &amp; Quora</td><td><code>801</code> Reddit, <code>802</code> Quora</td><td>6 endpoints — shopper pain-point &amp; sentiment mining</td></tr>
+      <tr><td>Amazon</td><td><code>1–14</code> (<code>1</code> US, <code>2</code> UK, <code>3</code> DE)</td><td>ASIN, SP ads, patents, hijackers, unmet demand</td></tr>
+      <tr><td>TikTok Shop</td><td><code>301–312</code> (<code>301</code> US)</td><td>Products, creators, video velocity, shops</td></tr>
+      <tr><td>Walmart</td><td><code>21</code> US</td><td>Category reports, Rollback, retail spreads</td></tr>
+      <tr><td>Shopee</td><td><code>201–208</code> (<code>201</code> VN, <code>203</code> MY)</td><td>Category, product content, shops</td></tr>
+      <tr><td>Temu</td><td><code>701</code> US, <code>705</code> EU</td><td>Category trends, product search</td></tr>
+      <tr><td>1688</td><td><code>601</code> CN</td><td>Factory quotes, image &amp; similar SKU match</td></tr>
+      <tr><td>Reddit &amp; Quora</td><td><code>801</code> Reddit, <code>802</code> Quora</td><td>Shopper pain-point &amp; sentiment mining</td></tr>
     </tbody>
   </table>
 
   <h2>Key Guides</h2>
   <details><summary>Wiki &amp; Companion Toolkit</summary>
     <p class="links">
-      <a href="https://github.com/DannylydST/sorftime-data-cli/wiki/Platform-Endpoints-Guide">Platform Endpoints Guide (167)</a> ·
+      <a href="https://github.com/DannylydST/sorftime-data-cli/wiki/Platform-Endpoints-Guide">Platform Endpoints Guide</a> ·
       <a href="https://github.com/DannylydST/sorftime-data-cli/wiki/Four-Layer-Sourcing-and-FBA-Dim-Audit">4-Layer Sourcing &amp; FBA Dim Audit</a> ·
       <a href="https://github.com/DannylydST/sorftime-data-cli/wiki/FAQ-and-CLI-vs-MCP">FAQ &amp; CLI vs. MCP</a> ·
       <a href="https://dannylydst.github.io/sorftime-seller-agent/">Companion Seller Agent (MCP)</a>
