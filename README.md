@@ -6,7 +6,7 @@
 [![npm](https://img.shields.io/badge/npm-sorftime--cli-red)](https://www.npmjs.com/package/sorftime-cli)
 [![Free Trial](https://img.shields.io/badge/Free%20Trial-500%20Credits%20%287d%29-brightgreen)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_cli)
 
-> **Built by active cross-border sellers running our own global stores on this exact stack daily.** Stop scraping brittle marketplace HTML or paying $200–$300/mo for manual dashboard tabs. Run deterministic, cron-ready JSON checks for hijacker watch, rival Sponsored Products ad maps, batch low-ad demand scans, 1688-to-retail spreads, and pre-deposit design-patent or shopper return Go/No-Go across Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, and Reddit/Quora.
+> **Built by active cross-border sellers running our own global stores on this exact stack daily.** Stop scraping brittle marketplace HTML or paying $200–$300/mo for manual dashboard tabs. Powered by **continuously expanding multi-platform coverage and 160+ data dimensions** (Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, and Reddit/Quora — check live index regularly for new additions), run deterministic, cron-ready JSON checks for hijacker watch, rival Sponsored Products ad maps, batch low-ad demand scans, 1688-to-retail spreads, and pre-deposit design-patent or shopper return Go/No-Go.
 >
 > One npm CLI (`sorftime api <Endpoint> '<json>'`). MIT open source. Built for cron jobs, Python/Node ETL pipelines, seller ops teams, and AI agents.
 >
@@ -30,7 +30,7 @@ Sorftime serves multi-marketplace e-commerce data through two access modes. Both
 | | **Sorftime Seller Agent** (MCP) | **Sorftime Data CLI** (this project) |
 |---|---|---|
 | Best for | Sellers & AI agents — out-of-the-box marketplace intelligence | Developers, data teams & enterprises — building on raw data |
-| Data access | Curated tool calls, structured for agents | **Every endpoint, every field, raw JSON** |
+| Data access | Curated intelligence + 22 analysis methodologies | **Multi-platform raw JSON, 160+ data dimensions, every field** |
 | Automation | Runs inside an AI agent session | **Any pipeline**: cron, CI, shell, Python/Node, Airflow |
 | Determinism | Agent interprets every call | **Reproducible**: same request → same JSON, always |
 | Volume | Per-interaction | **Thousands of records per run** — `batch.sh` rate-limit-safe, resumable |
