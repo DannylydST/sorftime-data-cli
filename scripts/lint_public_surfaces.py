@@ -14,6 +14,7 @@ Checks:
   - OG-06: Generic internal-leak guard (private RFC1918 IPs, internal workspace paths/files)
   - OG-07: Funnel integrity (`twq('config','ronno')`, `Lead`, exact trailing `~` in `REFOTllWSVA~`,
            no stale direct `open-intl.sorftime.com` Homepage instruction in GITHUB-MAINTENANCE.md)
+  - OG-09: Official ecosystem platform logos required on `index.html` when mentioning supported platforms
   - VI-01: Sorftime Light-Background VI check on `index.html` (and optional `og-card.png` luminance)
   - LANG-01: Pure-English check on `README.md` and `llms.txt` (zero unexpected CJK chars)
 
@@ -23,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import sys
 from pathlib import Path
 
 DETAILS_RE = re.compile(r"<details\b[\s\S]*?</details>", re.IGNORECASE)
@@ -73,6 +75,7 @@ OG04_SELF_DEP_RE = re.compile(
 )
 OG05_NINE_YR_RE = re.compile(r"\b9[\s-]*(?:yr|yrs|year|years)\b", re.IGNORECASE)
 
+# Generic internal-leak markers ONLY (never commit real internal names or public server IPs here)
 OG06_GENERIC_LEAK_RE = re.compile(
     r"(?:wb_release_main|STORE-PROFILES\.md|skills-master"
     r"|\b(?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.\d{1,3}\.\d{1,3}\b"
@@ -95,6 +98,18 @@ OVERSEAS_HINT_RE = re.compile(r"(?:dannylydst\.github\.io|open-intl\.sorftime\.c
 VI_DARK_OPT_IN_RE = re.compile(r"BRAND-VI-DARK-APPROVED\s*\([^)]+\)")
 VI_DARK_CANVAS_RE = re.compile(r"(?:#080f1d|#070d1a|#0b1426|#060b16|#0c172c|#10203d)", re.IGNORECASE)
 
+OG09_PLATFORM_MENTION_RE = re.compile(
+    r"\b(?:Amazon|Walmart|TikTok|TEMU|Shopee|1688|Mercado|Reddit|Quora|Claude|Cursor|Codex|MCP)\b",
+    re.IGNORECASE,
+)
+OG09_LOGO_EVIDENCE_RE = re.compile(
+    r"(?:platform-logos?|plat-logo|assets/logos/|data:image/svg\+xml|logo-strip)",
+    re.IGNORECASE,
+)
+OG09_NA_EXEMPT_RE = re.compile(r"PLATFORM-LOGO-NA\s*\([^)]+\)")
+SCRIPT_TAG_RE = re.compile(r"<script\b[\s\S]*?</script>", re.IGNORECASE)
+STYLE_TAG_RE = re.compile(r"<style\b[\s\S]*?</style>", re.IGNORECASE)
+
 TARGET_FILES = ("README.md", "llms.txt", "GITHUB-MAINTENANCE.md", "index.html")
 
 
@@ -113,9 +128,11 @@ def lint_text(text: str, rel: str, name_lower: str) -> list[str]:
     def add(code: str, ln: int, msg: str) -> None:
         errs.append(f"[{code}] {rel}:{max(1, ln)} {msg}")
 
+    # OG-06: Generic internal leak guard (zero exemptions)
     for m in OG06_GENERIC_LEAK_RE.finditer(text):
         add("OG-06", _line_of(text, m.start()), f"internal path/IP marker leaked: {m.group(0)!r}")
 
+    # OG-07: Funnel & attribution integrity
     for m in OG07_ENCODED_TILDE_RE.finditer(text):
         ln = _line_of(text, m.start())
         if not OG07_TILDE_EXEMPT_RE.search(lines[ln - 1]):
@@ -133,6 +150,10 @@ def lint_text(text: str, rel: str, name_lower: str) -> list[str]:
         if not VI_DARK_OPT_IN_RE.search(text) and VI_DARK_CANVAS_RE.search(text):
             m = VI_DARK_CANVAS_RE.search(text)
             add("VI-01", _line_of(text, m.start()), f"dark canvas color {m.group(0)!r} violates Sorftime Light VI")
+        if not OG09_NA_EXEMPT_RE.search(text):
+            visible = STYLE_TAG_RE.sub("", SCRIPT_TAG_RE.sub("", _mask_block(HTML_COMMENT_RE, text)))
+            if OG09_PLATFORM_MENTION_RE.search(visible) and not OG09_LOGO_EVIDENCE_RE.search(text):
+                add("OG-09", 1, "index.html mentions supported platforms without official platform logos (add assets/logos/* or PLATFORM-LOGO-NA(<reason>))")
 
     if name_lower == "github-maintenance.md":
         for i, lt in enumerate(lines, 1):
@@ -145,6 +166,7 @@ def lint_text(text: str, rel: str, name_lower: str) -> list[str]:
     nd_lines = no_details.splitlines()
     no_comments = _mask_block(HTML_COMMENT_RE, text)
 
+    # OG-01: Prominent tool-count vanity
     if name_lower == "index.html":
         nd_nc = _mask_block(HTML_COMMENT_RE, no_details)
         for m in OG01_HTML_PROMINENT_RE.finditer(nd_nc):
@@ -157,6 +179,7 @@ def lint_text(text: str, rel: str, name_lower: str) -> list[str]:
                 if not re.search(r"(?:neutral|footnote|parameter|context\s+window)", lt, re.IGNORECASE):
                     add("OG-01", i, f"prominent README/llms.txt line highlights tool counts: {lt.strip()[:90]}")
 
+    # OG-02: Strict seller identity
     cleaned = OG02_API_ID_RE.sub("", no_comments)
     buyer_re = OG02_ANY_BUYER_RE if name_lower == "index.html" else OG02_PROSE_BUYER_RE
     for m in buyer_re.finditer(cleaned):
@@ -164,6 +187,7 @@ def lint_text(text: str, rel: str, name_lower: str) -> list[str]:
         if not OG02_RULE_EXEMPT_RE.search(lines[ln - 1]):
             add("OG-02", ln, f"customer called {m.group(0)!r} (use seller; shoppers for end-consumers)")
 
+    # OG-03: Zero-PPC requires nuance
     for m in OG03_ZERO_PPC_RE.finditer(no_comments):
         ln = _line_of(no_comments, m.start())
         if OG03_EXEMPT_RE.search(lines[ln - 1]):
@@ -172,16 +196,19 @@ def lint_text(text: str, rel: str, name_lower: str) -> list[str]:
         if not OG03_NUANCE_RE.search(win):
             add("OG-03", ln, f"blanket zero-PPC claim {m.group(0)!r} lacks low/controlled-PPC long-tail nuance")
 
+    # OG-04: No self-deprecating context-window tone
     for m in OG04_SELF_DEP_RE.finditer(no_comments):
         ln = _line_of(no_comments, m.start())
         if not re.search(r"(?:avoid|never\s+say|don't\s+say)", lines[ln - 1], re.IGNORECASE):
             add("OG-04", ln, f"self-deprecating context-window phrase: {m.group(0)!r}")
 
+    # OG-05: Stale 9 years
     for m in OG05_NINE_YR_RE.finditer(no_comments):
         ln = _line_of(no_comments, m.start())
         if not re.search(r"(?:stale|instead\s+of|replace|old|upgraded\s+from)", lines[ln - 1], re.IGNORECASE):
             add("OG-05", ln, f"stale experience figure {m.group(0)!r} (use 10 years)")
 
+    # LANG-01: Pure English on README.md and llms.txt
     if name_lower in ("readme.md", "llms.txt"):
         for i, lt in enumerate(lines, 1):
             if CJK_RE.search(lt):
